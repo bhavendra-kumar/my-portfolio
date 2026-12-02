@@ -1,0 +1,93 @@
+import React from 'react';
+import { useLenis } from '@studio-freight/react-lenis';
+import { ArrowUp } from 'lucide-react';
+import { profile, socialLinks } from '../constants/data';
+
+const Footer = () => {
+  const lenis = useLenis();
+
+  const scrollToTop = () => {
+    if (lenis) {
+      lenis.scrollTo(0, { duration: 1.2 });
+    } else {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  };
+
+  return (
+    <footer className="bg-[#050505] border-t border-white/[0.08] pt-16 pb-10 px-5 sm:px-8 lg:px-12 overflow-hidden">
+      <div className="max-w-7xl mx-auto">
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-8 pb-12 text-xs">
+          <div>
+            <p className="font-mono text-[11px] tracking-[0.2em] text-zinc-500 uppercase mb-2">
+              // Portfolio
+            </p>
+            <p className="text-zinc-300">{profile.legalName}</p>
+            <p className="text-zinc-400">{profile.role}</p>
+          </div>
+
+          <div>
+            <p className="font-mono text-[11px] tracking-[0.2em] text-zinc-500 uppercase mb-2">
+              // Status
+            </p>
+            <p className="inline-flex items-center gap-2 text-emerald-400 font-medium">
+              <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+              {profile.status}
+            </p>
+            <p className="text-zinc-400 mt-1">{profile.location}</p>
+          </div>
+
+          <div className="sm:text-right">
+            <p className="font-mono text-[11px] tracking-[0.2em] text-zinc-500 uppercase mb-2">
+              // Links
+            </p>
+            <div className="flex flex-wrap sm:justify-end gap-3">
+              {socialLinks.map((s) => (
+                <a
+                  key={s.name}
+                  href={s.url}
+                  target={s.url.startsWith('mailto:') ? undefined : '_blank'}
+                  rel="noopener noreferrer"
+                  className="font-mono text-zinc-400 hover:text-white transition-colors"
+                >
+                  {s.name}
+                </a>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        {/* Oversized Brand Watermark + Back to Top */}
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 py-8 border-y border-white/[0.08]">
+          <h2 className="font-display font-extrabold text-[13vw] sm:text-[11vw] lg:text-[9.5rem] leading-[0.82] tracking-tighter text-white select-none">
+            {profile.watermark}
+          </h2>
+
+          <button
+            type="button"
+            onClick={scrollToTop}
+            className="self-start md:self-end inline-flex items-center gap-2 font-mono text-xs tracking-wider text-zinc-300 hover:text-white px-4 py-2 rounded-full border border-white/15 bg-white/[0.03] hover:bg-white/10 transition-colors cursor-pointer shrink-0"
+          >
+            Back to Top
+            <ArrowUp className="w-3.5 h-3.5" />
+          </button>
+        </div>
+
+        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-500">
+          <span className="font-mono text-zinc-400">{profile.brand}</span>
+          <p className="text-center">
+            &copy; {new Date().getFullYear()} {profile.fullName} &bull; Built with React, GSAP &amp; Three.js
+          </p>
+          <a
+            href={`mailto:${profile.email}`}
+            className="font-mono text-zinc-400 hover:text-white transition-colors"
+          >
+            {profile.email}
+          </a>
+        </div>
+      </div>
+    </footer>
+  );
+};
+
+export default Footer;
