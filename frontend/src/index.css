@@ -15,6 +15,11 @@
     font-family: var(--font-sans);
     overflow-x: clip;
   }
+
+  :focus-visible {
+    outline: 2px solid rgba(255, 255, 255, 0.72);
+    outline-offset: 3px;
+  }
 }
 
 /* Custom dark scrollbar */
@@ -51,6 +56,24 @@
     rgba(16, 16, 19, 0.9) 76%,
     #050505 100%
   );
+  animation: studio-breathe 9s ease-in-out infinite alternate;
+}
+
+@keyframes studio-breathe {
+  0% {
+    transform: scale(1) translate3d(0, 0, 0);
+    filter: brightness(0.98);
+  }
+  100% {
+    transform: scale(1.045) translate3d(0, -1%, 0);
+    filter: brightness(1.05);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-studio-backdrop {
+    animation: none;
+  }
 }
 
 .portrait-bottom-fade {

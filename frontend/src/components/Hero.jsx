@@ -1,4 +1,6 @@
 import React from 'react';
+import PageIntro from './PageIntro';
+import ScrollProgress from './ScrollProgress';
 import Header from './Header';
 import HeroSection from './HeroSection';
 import About from './About';
@@ -12,7 +14,9 @@ import Footer from './Footer';
 
 const Hero = () => {
   return (
-    <div className="bg-[#050505] text-zinc-100 min-h-screen">
+    <div className="relative bg-[#050505] text-zinc-100 min-h-screen">
+      <PageIntro />
+      <ScrollProgress />
       <Header />
       <main>
         <HeroSection />

@@ -1,5 +1,8 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { motion } from 'framer-motion';
 import { Check, Copy, Mail, Send } from 'lucide-react';
+import SpotlightTiltCard from './SpotlightTiltCard';
+import Magnetic from './Magnetic';
 import { gsap } from '../utils/animations';
 import { profile, socialLinks } from '../constants/data';
 
@@ -26,7 +29,7 @@ const Contact = () => {
         y: 26,
         opacity: 0,
         duration: 0.75,
-        stagger: 0.12,
+        stagger: 0.11,
         ease: 'power3.out',
         clearProps: 'transform,opacity',
         scrollTrigger: {
@@ -133,6 +136,9 @@ const Contact = () => {
     }
   };
 
+  const inputClasses =
+    'w-full rounded-xl bg-white/[0.03] border border-white/10 px-4 py-3 text-sm text-white placeholder:text-zinc-600 focus:outline-none focus:border-white/50 focus:bg-white/[0.05] focus:shadow-[0_0_24px_rgba(255,255,255,0.06)] transition-all duration-300';
+
   return (
     <section
       ref={sectionRef}
@@ -140,7 +146,7 @@ const Contact = () => {
       className="py-24 sm:py-32 px-5 sm:px-8 lg:px-12 bg-[#050505] border-t border-white/[0.06]"
     >
       <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
-        {/* Left: Closing Statement, Terminal Card, Direct Email & Socials */}
+        {/* Left: Closing Statement, Terminal Card, Magnetic Contact CTAs & Animated Socials */}
         <div className="lg:col-span-5 space-y-8">
           <div className="contact-reveal space-y-4">
             <span className="inline-flex items-center gap-2 font-mono text-[11px] tracking-[0.22em] text-zinc-300 uppercase">
@@ -155,73 +161,95 @@ const Contact = () => {
             </p>
           </div>
 
-          <div className="contact-reveal rounded-3xl bg-[#0c0c0e] border border-white/10 p-6 font-mono text-xs space-y-2.5">
-            <p className="text-zinc-500 mb-3">// bhavendra.profile</p>
-            <p className="text-zinc-300">
-              <span className="text-zinc-500">NAME:</span> &quot;{profile.legalName}&quot;
-            </p>
-            <p className="text-zinc-300">
-              <span className="text-zinc-500">EMAIL:</span> &quot;{profile.email}&quot;
-            </p>
-            <p className="text-zinc-300">
-              <span className="text-zinc-500">BASE:</span> &quot;{profile.location}&quot;
-            </p>
-            <p className="text-zinc-300">
-              <span className="text-zinc-500">STATUS:</span>{' '}
-              <span className="text-emerald-400">&quot;{profile.status}&quot;</span>
-            </p>
+          <SpotlightTiltCard
+            enableTilt={false}
+            className="contact-reveal rounded-3xl bg-[#0c0c0e] border border-white/10 hover:border-white/25 p-6 font-mono text-xs transition-colors"
+          >
+            <div className="relative z-[2] space-y-2.5">
+              <p className="text-zinc-500 mb-3">// bhavendra.profile</p>
+              <p className="text-zinc-300">
+                <span className="text-zinc-500">NAME:</span> &quot;{profile.legalName}&quot;
+              </p>
+              <p className="text-zinc-300">
+                <span className="text-zinc-500">EMAIL:</span> &quot;{profile.email}&quot;
+              </p>
+              <p className="text-zinc-300">
+                <span className="text-zinc-500">BASE:</span> &quot;{profile.location}&quot;
+              </p>
+              <p className="text-zinc-300">
+                <span className="text-zinc-500">STATUS:</span>{' '}
+                <span className="text-emerald-400">&quot;{profile.status}&quot;</span>
+              </p>
 
-            <div className="pt-4 mt-3 border-t border-white/[0.08] flex flex-wrap items-center gap-2.5">
-              <a
-                href={`mailto:${profile.email}`}
-                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white text-black font-semibold hover:bg-zinc-200 transition-colors"
-              >
-                <Mail className="w-3.5 h-3.5" />
-                Email Me
-              </a>
+              <div className="pt-4 mt-3 border-t border-white/[0.08] flex flex-wrap items-center gap-2.5">
+                <Magnetic strength={0.22}>
+                  <motion.a
+                    whileHover={{ scale: 1.03 }}
+                    whileTap={{ scale: 0.96 }}
+                    href={`mailto:${profile.email}`}
+                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white text-black font-semibold hover:bg-zinc-200 transition-colors"
+                  >
+                    <Mail className="w-3.5 h-3.5" />
+                    Email Me
+                  </motion.a>
+                </Magnetic>
 
-              <button
-                type="button"
-                onClick={handleCopyEmail}
-                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-white/[0.06] border border-white/10 text-zinc-200 hover:bg-white/15 transition-colors cursor-pointer"
-              >
-                {copied ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
-                {copied ? 'Copied' : 'Copy Email'}
-              </button>
+                <Magnetic strength={0.22}>
+                  <motion.button
+                    type="button"
+                    whileHover={{ scale: 1.03 }}
+                    whileTap={{ scale: 0.96 }}
+                    onClick={handleCopyEmail}
+                    className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-white/[0.06] border border-white/10 text-zinc-200 hover:bg-white/15 hover:border-white/25 transition-colors cursor-pointer"
+                  >
+                    {copied ? (
+                      <Check className="w-3.5 h-3.5 text-emerald-400" />
+                    ) : (
+                      <Copy className="w-3.5 h-3.5" />
+                    )}
+                    {copied ? 'Copied' : 'Copy Email'}
+                  </motion.button>
+                </Magnetic>
+              </div>
             </div>
-          </div>
+          </SpotlightTiltCard>
 
           <div className="contact-reveal flex flex-wrap gap-2.5">
             {socialLinks.map((social) => {
               const Icon = social.icon;
               return (
-                <a
+                <motion.a
                   key={social.name}
+                  whileHover={{ y: -3, scale: 1.04 }}
+                  whileTap={{ scale: 0.96 }}
                   href={social.url}
                   target={social.url.startsWith('mailto:') ? undefined : '_blank'}
                   rel="noopener noreferrer"
                   aria-label={social.name}
-                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-[#0c0c0e] border border-white/10 text-xs font-mono text-zinc-300 hover:text-white hover:border-white/30 transition-colors"
+                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-[#0c0c0e] border border-white/10 text-xs font-mono text-zinc-300 hover:text-white hover:border-white/35 hover:shadow-[0_0_20px_rgba(255,255,255,0.08)] transition-all"
                 >
                   <Icon className="w-3.5 h-3.5" />
                   {social.name}
-                </a>
+                </motion.a>
               );
             })}
           </div>
         </div>
 
-        {/* Right: Minimal Transmission Form */}
-        <div className="contact-reveal lg:col-span-7">
+        {/* Right: Minimal Transmission Form with Interactive Focus States */}
+        <SpotlightTiltCard
+          enableTilt={false}
+          className="contact-reveal lg:col-span-7 rounded-3xl bg-[#0c0c0e] border border-white/10 hover:border-white/20 transition-colors"
+        >
           <form
             onSubmit={handleSubmit}
-            className="rounded-3xl bg-[#0c0c0e] border border-white/10 p-6 sm:p-10 space-y-5"
+            className="relative z-[2] p-6 sm:p-10 space-y-5"
           >
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div>
+              <div className="group">
                 <label
                   htmlFor="firstName"
-                  className="block font-mono text-[11px] tracking-wider text-zinc-400 uppercase mb-2"
+                  className="block font-mono text-[11px] tracking-wider text-zinc-400 group-focus-within:text-white uppercase mb-2 transition-colors"
                 >
                   First Name
                 </label>
@@ -234,14 +262,14 @@ const Contact = () => {
                     setFormState((prev) => ({ ...prev, firstName: e.target.value }))
                   }
                   placeholder="First Name"
-                  className="w-full rounded-xl bg-white/[0.03] border border-white/10 px-4 py-3 text-sm text-white placeholder:text-zinc-600 focus:outline-none focus:border-white/40 transition-colors"
+                  className={inputClasses}
                 />
               </div>
 
-              <div>
+              <div className="group">
                 <label
                   htmlFor="lastName"
-                  className="block font-mono text-[11px] tracking-wider text-zinc-400 uppercase mb-2"
+                  className="block font-mono text-[11px] tracking-wider text-zinc-400 group-focus-within:text-white uppercase mb-2 transition-colors"
                 >
                   Last Name
                 </label>
@@ -253,15 +281,15 @@ const Contact = () => {
                     setFormState((prev) => ({ ...prev, lastName: e.target.value }))
                   }
                   placeholder="Last Name"
-                  className="w-full rounded-xl bg-white/[0.03] border border-white/10 px-4 py-3 text-sm text-white placeholder:text-zinc-600 focus:outline-none focus:border-white/40 transition-colors"
+                  className={inputClasses}
                 />
               </div>
             </div>
 
-            <div>
+            <div className="group">
               <label
                 htmlFor="email"
-                className="block font-mono text-[11px] tracking-wider text-zinc-400 uppercase mb-2"
+                className="block font-mono text-[11px] tracking-wider text-zinc-400 group-focus-within:text-white uppercase mb-2 transition-colors"
               >
                 Email Address
               </label>
@@ -274,14 +302,14 @@ const Contact = () => {
                   setFormState((prev) => ({ ...prev, email: e.target.value }))
                 }
                 placeholder="you@company.com"
-                className="w-full rounded-xl bg-white/[0.03] border border-white/10 px-4 py-3 text-sm text-white placeholder:text-zinc-600 focus:outline-none focus:border-white/40 transition-colors"
+                className={inputClasses}
               />
             </div>
 
-            <div>
+            <div className="group">
               <label
                 htmlFor="message"
-                className="block font-mono text-[11px] tracking-wider text-zinc-400 uppercase mb-2"
+                className="block font-mono text-[11px] tracking-wider text-zinc-400 group-focus-within:text-white uppercase mb-2 transition-colors"
               >
                 Message
               </label>
@@ -294,7 +322,7 @@ const Contact = () => {
                   setFormState((prev) => ({ ...prev, message: e.target.value }))
                 }
                 placeholder="Tell me about your project or opportunity..."
-                className="w-full rounded-xl bg-white/[0.03] border border-white/10 px-4 py-3 text-sm text-white placeholder:text-zinc-600 focus:outline-none focus:border-white/40 transition-colors resize-none"
+                className={`${inputClasses} resize-none`}
               />
             </div>
 
@@ -312,14 +340,18 @@ const Contact = () => {
                 <span>Send via configured form endpoint or email draft.</span>
               </label>
 
-              <button
-                type="submit"
-                disabled={status.type === 'sending'}
-                className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-white text-black text-xs font-semibold tracking-wide hover:bg-zinc-200 disabled:opacity-60 transition-colors cursor-pointer shrink-0"
-              >
-                <Send className="w-3.5 h-3.5" />
-                {status.type === 'sending' ? 'Sending...' : 'Send Message'}
-              </button>
+              <Magnetic strength={0.22}>
+                <motion.button
+                  type="submit"
+                  whileHover={{ scale: 1.03 }}
+                  whileTap={{ scale: 0.96 }}
+                  disabled={status.type === 'sending'}
+                  className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-white text-black text-xs font-semibold tracking-wide hover:bg-zinc-200 disabled:opacity-60 transition-colors cursor-pointer shrink-0 shadow-[0_0_24px_rgba(255,255,255,0.14)]"
+                >
+                  <Send className="w-3.5 h-3.5" />
+                  {status.type === 'sending' ? 'Sending...' : 'Send Message'}
+                </motion.button>
+              </Magnetic>
             </div>
 
             {status.type !== 'idle' && (
@@ -332,7 +364,7 @@ const Contact = () => {
               </p>
             )}
           </form>
-        </div>
+        </SpotlightTiltCard>
       </div>
     </section>
   );

@@ -1,10 +1,59 @@
-import React from 'react';
+import React, { useEffect, useRef } from 'react';
+import { motion } from 'framer-motion';
 import { useLenis } from '@studio-freight/react-lenis';
 import { ArrowUp } from 'lucide-react';
+import Magnetic from './Magnetic';
+import { gsap } from '../utils/animations';
 import { profile, socialLinks } from '../constants/data';
 
 const Footer = () => {
+  const footerRef = useRef(null);
+  const watermarkRef = useRef(null);
   const lenis = useLenis();
+
+  useEffect(() => {
+    const prefersReduced = window.matchMedia(
+      '(prefers-reduced-motion: reduce)'
+    ).matches;
+    if (prefersReduced) return undefined;
+
+    const ctx = gsap.context(() => {
+      gsap.from('.footer-reveal', {
+        y: 20,
+        opacity: 0,
+        duration: 0.7,
+        stagger: 0.08,
+        ease: 'power3.out',
+        clearProps: 'transform,opacity',
+        scrollTrigger: {
+          trigger: footerRef.current,
+          start: 'top 85%',
+          once: true,
+        },
+      });
+
+      if (watermarkRef.current) {
+        gsap.fromTo(
+          watermarkRef.current,
+          { yPercent: 24, opacity: 0.15 },
+          {
+            yPercent: 0,
+            opacity: 1,
+            ease: 'power3.out',
+            clearProps: 'transform,opacity',
+            scrollTrigger: {
+              trigger: footerRef.current,
+              start: 'top 88%',
+              end: 'top 55%',
+              scrub: 0.6,
+            },
+          }
+        );
+      }
+    }, footerRef);
+
+    return () => ctx.revert();
+  }, []);
 
   const scrollToTop = () => {
     if (lenis) {
@@ -15,10 +64,13 @@ const Footer = () => {
   };
 
   return (
-    <footer className="bg-[#050505] border-t border-white/[0.08] pt-16 pb-10 px-5 sm:px-8 lg:px-12 overflow-hidden">
+    <footer
+      ref={footerRef}
+      className="bg-[#050505] border-t border-white/[0.08] pt-16 pb-10 px-5 sm:px-8 lg:px-12 overflow-hidden"
+    >
       <div className="max-w-7xl mx-auto">
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-8 pb-12 text-xs">
-          <div>
+          <div className="footer-reveal">
             <p className="font-mono text-[11px] tracking-[0.2em] text-zinc-500 uppercase mb-2">
               // Portfolio
             </p>
@@ -26,7 +78,7 @@ const Footer = () => {
             <p className="text-zinc-400">{profile.role}</p>
           </div>
 
-          <div>
+          <div className="footer-reveal">
             <p className="font-mono text-[11px] tracking-[0.2em] text-zinc-500 uppercase mb-2">
               // Status
             </p>
@@ -37,7 +89,7 @@ const Footer = () => {
             <p className="text-zinc-400 mt-1">{profile.location}</p>
           </div>
 
-          <div className="sm:text-right">
+          <div className="footer-reveal sm:text-right">
             <p className="font-mono text-[11px] tracking-[0.2em] text-zinc-500 uppercase mb-2">
               // Links
             </p>
@@ -57,23 +109,30 @@ const Footer = () => {
           </div>
         </div>
 
-        {/* Oversized Brand Watermark + Back to Top */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 py-8 border-y border-white/[0.08]">
-          <h2 className="font-display font-extrabold text-[13vw] sm:text-[11vw] lg:text-[9.5rem] leading-[0.82] tracking-tighter text-white select-none">
+        {/* Oversized Brand Watermark Reveal + Magnetic Back to Top */}
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 py-8 border-y border-white/[0.08] overflow-hidden">
+          <h2
+            ref={watermarkRef}
+            className="font-display font-extrabold text-[13vw] sm:text-[11vw] lg:text-[9.5rem] leading-[0.82] tracking-tighter text-white select-none will-change-transform"
+          >
             {profile.watermark}
           </h2>
 
-          <button
-            type="button"
-            onClick={scrollToTop}
-            className="self-start md:self-end inline-flex items-center gap-2 font-mono text-xs tracking-wider text-zinc-300 hover:text-white px-4 py-2 rounded-full border border-white/15 bg-white/[0.03] hover:bg-white/10 transition-colors cursor-pointer shrink-0"
-          >
-            Back to Top
-            <ArrowUp className="w-3.5 h-3.5" />
-          </button>
+          <Magnetic strength={0.22}>
+            <motion.button
+              type="button"
+              whileHover={{ scale: 1.04 }}
+              whileTap={{ scale: 0.96 }}
+              onClick={scrollToTop}
+              className="group self-start md:self-end inline-flex items-center gap-2 font-mono text-xs tracking-wider text-zinc-300 hover:text-white px-4 py-2.5 rounded-full border border-white/15 bg-white/[0.03] hover:bg-white/10 hover:border-white/35 transition-all cursor-pointer shrink-0"
+            >
+              Back to Top
+              <ArrowUp className="w-3.5 h-3.5 group-hover:-translate-y-0.5 transition-transform" />
+            </motion.button>
+          </Magnetic>
         </div>
 
-        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-500">
+        <div className="footer-reveal pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-500">
           <span className="font-mono text-zinc-400">{profile.brand}</span>
           <p className="text-center">
             &copy; {new Date().getFullYear()} {profile.fullName} &bull; Built with React, GSAP &amp; Three.js

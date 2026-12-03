@@ -1,5 +1,7 @@
 import React, { useEffect, useRef } from 'react';
+import { motion } from 'framer-motion';
 import { ArrowUpRight, Sparkles } from 'lucide-react';
+import SpotlightTiltCard from './SpotlightTiltCard';
 import { gsap } from '../utils/animations';
 import { profile, profilePillars } from '../constants/data';
 import myPhoto from '../assets/Bhavi-pro.profile2.jpg';
@@ -7,6 +9,7 @@ import resumePdf from '../assets/Bhavendra_Kumar_Y.pdf';
 
 const About = () => {
   const sectionRef = useRef(null);
+  const portraitImgRef = useRef(null);
 
   useEffect(() => {
     const prefersReduced = window.matchMedia(
@@ -16,10 +19,10 @@ const About = () => {
 
     const ctx = gsap.context(() => {
       gsap.from('.about-reveal', {
-        y: 28,
+        y: 26,
         opacity: 0,
         duration: 0.75,
-        stagger: 0.1,
+        stagger: 0.09,
         ease: 'power3.out',
         clearProps: 'transform,opacity',
         scrollTrigger: {
@@ -28,6 +31,25 @@ const About = () => {
           once: true,
         },
       });
+
+      // Subtle scrubbed image parallax within overflow-hidden portrait frame
+      if (portraitImgRef.current) {
+        gsap.fromTo(
+          portraitImgRef.current,
+          { yPercent: -4, scale: 1.08 },
+          {
+            yPercent: 4,
+            scale: 1.08,
+            ease: 'none',
+            scrollTrigger: {
+              trigger: sectionRef.current,
+              start: 'top bottom',
+              end: 'bottom top',
+              scrub: true,
+            },
+          }
+        );
+      }
     }, sectionRef);
 
     return () => ctx.revert();
@@ -41,16 +63,20 @@ const About = () => {
     >
       <div className="max-w-7xl mx-auto">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-stretch">
-          {/* Personal Profile Card */}
-          <div className="about-reveal lg:col-span-4 rounded-3xl bg-[#0c0c0e] border border-white/10 p-4 flex flex-col justify-between group overflow-hidden">
-            <div className="relative rounded-2xl overflow-hidden aspect-[4/4.5] bg-zinc-900">
+          {/* Personal Profile Card with Spotlight + Image Parallax */}
+          <SpotlightTiltCard
+            tiltMax={3}
+            className="about-reveal lg:col-span-4 rounded-3xl bg-[#0c0c0e] border border-white/10 hover:border-white/25 p-4 flex flex-col justify-between group overflow-hidden"
+          >
+            <div className="relative z-[2] rounded-2xl overflow-hidden aspect-[4/4.5] bg-zinc-900">
               <img
+                ref={portraitImgRef}
                 src={myPhoto}
                 alt={`${profile.fullName} portrait`}
                 loading="lazy"
-                className="w-full h-full object-cover object-top group-hover:scale-[1.03] transition-transform duration-700"
+                className="w-full h-full object-cover object-top transition-transform duration-700 will-change-transform"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#0c0c0e] via-transparent to-transparent opacity-80" />
+              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0c0c0e] via-transparent to-transparent opacity-80" />
               <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between px-3.5 py-2 rounded-xl bg-black/65 backdrop-blur-md border border-white/10">
                 <span className="inline-flex items-center gap-2 font-mono text-[10px] tracking-[0.16em] text-zinc-200 uppercase">
                   <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
@@ -60,40 +86,46 @@ const About = () => {
               </div>
             </div>
 
-            <div className="pt-4 px-1 flex items-center justify-between text-xs text-zinc-400 font-mono">
+            <div className="relative z-[2] pt-4 px-1 flex items-center justify-between text-xs text-zinc-400 font-mono">
               <span>{profile.legalName.toUpperCase()}</span>
               <span className="text-zinc-300">{profile.location}</span>
             </div>
-          </div>
+          </SpotlightTiltCard>
 
-          {/* Introduction, Approach, Education & Pillars */}
+          {/* Introduction, Approach, Education & Animated Info Cards */}
           <div className="lg:col-span-8 flex flex-col justify-between gap-8 py-1">
-            <div className="about-reveal space-y-5">
-              <p className="font-mono text-xs tracking-[0.25em] text-zinc-500 uppercase">
+            <div className="space-y-5">
+              <p className="about-reveal font-mono text-xs tracking-[0.25em] text-zinc-500 uppercase">
                 // 01. ABOUT ME
               </p>
-              <h2 className="font-display text-3xl sm:text-5xl font-bold text-white leading-[1.08] tracking-tight">
+              <h2 className="about-reveal font-display text-3xl sm:text-5xl font-bold text-white leading-[1.08] tracking-tight">
                 Curious Mind. <span className="text-zinc-400">Builder&apos;s Discipline.</span>
               </h2>
-              <p className="text-zinc-300 text-base sm:text-lg leading-relaxed max-w-2xl">
+              <p className="about-reveal text-zinc-300 text-base sm:text-lg leading-relaxed max-w-2xl">
                 {profile.aboutIntro}
               </p>
 
-              {/* Problem-Solving Approach Callout */}
-              <div className="rounded-2xl bg-[#0c0c0e] border border-white/10 p-5 flex items-start gap-3.5 max-w-2xl">
-                <Sparkles className="w-4 h-4 text-zinc-300 mt-1 shrink-0" />
-                <div>
-                  <p className="font-mono text-[11px] tracking-[0.18em] text-zinc-400 uppercase mb-1">
-                    Problem-Solving Approach
-                  </p>
-                  <p className="text-sm text-zinc-300 leading-relaxed">
-                    {profile.problemSolvingApproach}
-                  </p>
+              {/* Problem-Solving Approach Callout with Hover Light */}
+              <SpotlightTiltCard
+                enableTilt={false}
+                className="about-reveal rounded-2xl bg-[#0c0c0e] border border-white/10 hover:border-white/25 p-5 max-w-2xl transition-colors"
+              >
+                <div className="relative z-[2] flex items-start gap-3.5">
+                  <Sparkles className="w-4 h-4 text-zinc-300 mt-1 shrink-0" />
+                  <div>
+                    <p className="font-mono text-[11px] tracking-[0.18em] text-zinc-400 uppercase mb-1">
+                      Problem-Solving Approach
+                    </p>
+                    <p className="text-sm text-zinc-300 leading-relaxed">
+                      {profile.problemSolvingApproach}
+                    </p>
+                  </div>
                 </div>
-              </div>
+              </SpotlightTiltCard>
 
-              <div className="pt-1">
-                <a
+              <div className="about-reveal pt-1">
+                <motion.a
+                  whileHover={{ x: 3 }}
                   href={resumePdf}
                   target="_blank"
                   rel="noopener noreferrer"
@@ -101,24 +133,27 @@ const About = () => {
                 >
                   Inspect Full Résumé (PDF)
                   <ArrowUpRight className="w-3.5 h-3.5" />
-                </a>
+                </motion.a>
               </div>
             </div>
 
-            {/* 3 Highlight Cards matching reference */}
-            <div className="about-reveal grid grid-cols-1 sm:grid-cols-3 gap-4">
+            {/* 3 Animated Highlight Cards with Hover Spotlight & Tilt */}
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
               {profilePillars.map((pillar) => (
-                <div
+                <SpotlightTiltCard
                   key={pillar.title}
-                  className="rounded-2xl bg-[#0c0c0e] border border-white/10 p-5 hover:border-white/25 transition-colors"
+                  tiltMax={4}
+                  className="about-reveal rounded-2xl bg-[#0c0c0e] border border-white/10 hover:border-white/30 p-5 transition-colors"
                 >
-                  <h3 className="font-display text-lg sm:text-xl font-bold text-white mb-1.5">
-                    {pillar.title}
-                  </h3>
-                  <p className="font-mono text-[10px] tracking-[0.16em] text-zinc-400 uppercase">
-                    {pillar.subtitle}
-                  </p>
-                </div>
+                  <div className="relative z-[2]">
+                    <h3 className="font-display text-lg sm:text-xl font-bold text-white mb-1.5">
+                      {pillar.title}
+                    </h3>
+                    <p className="font-mono text-[10px] tracking-[0.16em] text-zinc-400 uppercase">
+                      {pillar.subtitle}
+                    </p>
+                  </div>
+                </SpotlightTiltCard>
               ))}
             </div>
           </div>

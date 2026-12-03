@@ -1,5 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
 import { Award, GraduationCap, MapPin, X, ZoomIn } from 'lucide-react';
+import SpotlightTiltCard from './SpotlightTiltCard';
 import { gsap } from '../utils/animations';
 import { certificates, educationItems } from '../constants/data';
 
@@ -17,7 +19,7 @@ const Education = () => {
       gsap.from('.education-reveal', {
         y: 26,
         opacity: 0,
-        duration: 0.7,
+        duration: 0.72,
         stagger: 0.1,
         ease: 'power3.out',
         clearProps: 'transform,opacity',
@@ -65,46 +67,52 @@ const Education = () => {
         {/* Dedicated Education Block */}
         <div className="space-y-6 mb-16">
           {educationItems.map((edu) => (
-            <article
+            <SpotlightTiltCard
               key={edu.degree}
-              className="education-reveal rounded-3xl bg-[#0c0c0e] border border-white/10 p-6 sm:p-8 lg:p-10 hover:border-white/25 transition-colors"
+              tiltMax={2.5}
+              className="education-reveal rounded-3xl bg-[#0c0c0e] border border-white/10 hover:border-white/25 p-6 sm:p-8 lg:p-10 transition-colors"
             >
-              <div className="flex flex-wrap items-center justify-between gap-3 mb-5">
-                <span className="inline-flex items-center gap-2 font-mono text-[11px] tracking-[0.18em] text-zinc-400 uppercase">
-                  <GraduationCap className="w-4 h-4 text-zinc-300" />
-                  {edu.category}
-                </span>
+              <div className="relative z-[2]">
+                <div className="flex flex-wrap items-center justify-between gap-3 mb-5">
+                  <span className="inline-flex items-center gap-2 font-mono text-[11px] tracking-[0.18em] text-zinc-400 uppercase">
+                    <GraduationCap className="w-4 h-4 text-zinc-300" />
+                    {edu.category}
+                  </span>
 
-                <div className="flex flex-wrap items-center gap-2">
-                  <span className="inline-flex items-center gap-1.5 font-mono text-[11px] text-zinc-400 px-3 py-1 rounded-full bg-white/[0.03] border border-white/10">
-                    <MapPin className="w-3 h-3" />
-                    {edu.location}
-                  </span>
-                  <span className="font-mono text-[11px] tracking-[0.14em] text-zinc-200 px-3 py-1 rounded-full bg-white/[0.06] border border-white/15">
-                    {edu.period}
-                  </span>
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span className="inline-flex items-center gap-1.5 font-mono text-[11px] text-zinc-400 px-3 py-1 rounded-full bg-white/[0.03] border border-white/10">
+                      <MapPin className="w-3 h-3" />
+                      {edu.location}
+                    </span>
+                    <motion.span
+                      whileHover={{ scale: 1.04 }}
+                      className="font-mono text-[11px] tracking-[0.14em] text-zinc-200 px-3 py-1 rounded-full bg-white/[0.06] border border-white/15"
+                    >
+                      {edu.period}
+                    </motion.span>
+                  </div>
                 </div>
+
+                <h3 className="font-display text-2xl sm:text-3xl font-bold text-white mb-2">
+                  {edu.degree}
+                </h3>
+                <p className="text-base text-zinc-300 font-medium mb-5">
+                  {edu.institution}
+                </p>
+
+                <ul className="grid grid-cols-1 md:grid-cols-2 gap-3 pt-4 border-t border-white/[0.08]">
+                  {edu.highlights.map((point) => (
+                    <li
+                      key={point}
+                      className="flex items-start gap-2.5 text-sm text-zinc-400 leading-relaxed"
+                    >
+                      <span className="mt-2 w-1 h-1 rounded-full bg-zinc-400 shrink-0" />
+                      <span>{point}</span>
+                    </li>
+                  ))}
+                </ul>
               </div>
-
-              <h3 className="font-display text-2xl sm:text-3xl font-bold text-white mb-2">
-                {edu.degree}
-              </h3>
-              <p className="text-base text-zinc-300 font-medium mb-5">
-                {edu.institution}
-              </p>
-
-              <ul className="grid grid-cols-1 md:grid-cols-2 gap-3 pt-4 border-t border-white/[0.08]">
-                {edu.highlights.map((point) => (
-                  <li
-                    key={point}
-                    className="flex items-start gap-2.5 text-sm text-zinc-400 leading-relaxed"
-                  >
-                    <span className="mt-2 w-1 h-1 rounded-full bg-zinc-400 shrink-0" />
-                    <span>{point}</span>
-                  </li>
-                ))}
-              </ul>
-            </article>
+            </SpotlightTiltCard>
           ))}
         </div>
 
@@ -126,97 +134,112 @@ const Education = () => {
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {certificates.map((cert) => (
-              <button
+              <SpotlightTiltCard
                 key={cert.title}
-                type="button"
-                onClick={() => setSelectedCert(cert)}
-                className="education-reveal text-left group rounded-3xl bg-[#0c0c0e] border border-white/10 hover:border-white/30 p-5 flex flex-col justify-between transition-all duration-300 cursor-pointer"
+                tiltMax={4}
+                className="education-reveal rounded-3xl bg-[#0c0c0e] border border-white/10 hover:border-white/30 transition-colors"
               >
-                <div>
-                  <div className="flex items-center justify-between gap-2 mb-4">
-                    <span className="font-mono text-[10px] tracking-[0.18em] text-zinc-400">
-                      {cert.code}
-                    </span>
-                    <span className="font-mono text-[10px] text-zinc-400">
-                      {cert.date}
-                    </span>
-                  </div>
-
-                  <div className="relative rounded-2xl overflow-hidden aspect-[16/11] bg-zinc-900 mb-5">
-                    <img
-                      src={cert.img}
-                      alt={cert.title}
-                      loading="lazy"
-                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                    />
-                    <div className="absolute inset-0 bg-black/45 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
-                      <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white text-black font-mono text-[10px] font-semibold">
-                        <ZoomIn className="w-3.5 h-3.5" />
-                        VIEW CERTIFICATE
+                <button
+                  type="button"
+                  onClick={() => setSelectedCert(cert)}
+                  className="relative z-[2] w-full h-full text-left group p-5 flex flex-col justify-between cursor-pointer"
+                >
+                  <div>
+                    <div className="flex items-center justify-between gap-2 mb-4">
+                      <span className="font-mono text-[10px] tracking-[0.18em] text-zinc-400">
+                        {cert.code}
+                      </span>
+                      <span className="font-mono text-[10px] text-zinc-400">
+                        {cert.date}
                       </span>
                     </div>
+
+                    <div className="relative rounded-2xl overflow-hidden aspect-[16/11] bg-zinc-900 mb-5">
+                      <img
+                        src={cert.img}
+                        alt={cert.title}
+                        loading="lazy"
+                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                      />
+                      <div className="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                        <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white text-black font-mono text-[10px] font-semibold shadow-lg">
+                          <ZoomIn className="w-3.5 h-3.5" />
+                          VIEW CERTIFICATE
+                        </span>
+                      </div>
+                    </div>
+
+                    <p className="font-mono text-[10px] tracking-[0.16em] text-zinc-400 uppercase mb-1.5">
+                      {cert.issuer}
+                    </p>
+                    <h4 className="font-display text-lg font-bold text-white mb-2">
+                      {cert.title}
+                    </h4>
+                    <p className="text-xs sm:text-sm text-zinc-400 leading-relaxed mb-4">
+                      {cert.desc}
+                    </p>
                   </div>
 
-                  <p className="font-mono text-[10px] tracking-[0.16em] text-zinc-400 uppercase mb-1.5">
-                    {cert.issuer}
-                  </p>
-                  <h4 className="font-display text-lg font-bold text-white mb-2">
-                    {cert.title}
-                  </h4>
-                  <p className="text-xs sm:text-sm text-zinc-400 leading-relaxed mb-4">
-                    {cert.desc}
-                  </p>
-                </div>
-
-                <div className="pt-3 border-t border-white/[0.06] flex items-center justify-between font-mono text-[10px] text-zinc-500">
-                  <span>{cert.credentialId}</span>
-                  <Award className="w-3.5 h-3.5 text-zinc-400 group-hover:text-white transition-colors" />
-                </div>
-              </button>
+                  <div className="pt-3 border-t border-white/[0.06] flex items-center justify-between font-mono text-[10px] text-zinc-500">
+                    <span>{cert.credentialId}</span>
+                    <Award className="w-3.5 h-3.5 text-zinc-400 group-hover:text-white transition-colors" />
+                  </div>
+                </button>
+              </SpotlightTiltCard>
             ))}
           </div>
         </div>
       </div>
 
-      {/* Certificate Lightbox Modal */}
-      {selectedCert && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-label={selectedCert.title}
-          onClick={() => setSelectedCert(null)}
-          className="fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-4 sm:p-8"
-        >
-          <div
-            onClick={(e) => e.stopPropagation()}
-            className="relative max-w-4xl w-full rounded-3xl bg-[#0c0c0e] border border-white/15 p-4 sm:p-6 shadow-2xl"
+      {/* Animated Certificate Lightbox Modal */}
+      <AnimatePresence>
+        {selectedCert && (
+          <motion.div
+            role="dialog"
+            aria-modal="true"
+            aria-label={selectedCert.title}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.2 }}
+            onClick={() => setSelectedCert(null)}
+            className="fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-4 sm:p-8"
           >
-            <div className="flex items-center justify-between gap-4 mb-4">
-              <div>
-                <p className="font-mono text-[11px] text-zinc-400 uppercase">
-                  {selectedCert.issuer} &bull; {selectedCert.date}
-                </p>
-                <h3 className="font-display text-xl font-bold text-white">
-                  {selectedCert.title}
-                </h3>
+            <motion.div
+              initial={{ opacity: 0, scale: 0.94, y: 12 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.96, y: 8 }}
+              transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
+              onClick={(e) => e.stopPropagation()}
+              className="relative max-w-4xl w-full rounded-3xl bg-[#0c0c0e] border border-white/15 p-4 sm:p-6 shadow-2xl"
+            >
+              <div className="flex items-center justify-between gap-4 mb-4">
+                <div>
+                  <p className="font-mono text-[11px] text-zinc-400 uppercase">
+                    {selectedCert.issuer} &bull; {selectedCert.date}
+                  </p>
+                  <h3 className="font-display text-xl font-bold text-white">
+                    {selectedCert.title}
+                  </h3>
+                </div>
+                <button
+                  type="button"
+                  aria-label="Close certificate preview"
+                  onClick={() => setSelectedCert(null)}
+                  className="p-2 rounded-full bg-white/10 hover:bg-white/20 text-white transition-colors cursor-pointer"
+                >
+                  <X className="w-5 h-5" />
+                </button>
               </div>
-              <button
-                type="button"
-                aria-label="Close certificate preview"
-                onClick={() => setSelectedCert(null)}
-                className="p-2 rounded-full bg-white/10 hover:bg-white/20 text-white transition-colors cursor-pointer"
-              >
-                <X className="w-5 h-5" />
-              </button>
-            </div>
-            <img
-              src={selectedCert.img}
-              alt={selectedCert.title}
-              className="w-full max-h-[72vh] object-contain rounded-2xl bg-black"
-            />
-          </div>
-        </div>
-      )}
+              <img
+                src={selectedCert.img}
+                alt={selectedCert.title}
+                className="w-full max-h-[72vh] object-contain rounded-2xl bg-black"
+              />
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </section>
   );
 };

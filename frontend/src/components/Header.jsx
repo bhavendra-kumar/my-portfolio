@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { motion, AnimatePresence, useScroll, useMotionValueEvent } from 'framer-motion';
 import { useLenis } from '@studio-freight/react-lenis';
 import { ArrowUpRight, Menu, X } from 'lucide-react';
+import Magnetic from './Magnetic';
 import { navLinks, profile } from '../constants/data';
 
 const Header = () => {
@@ -103,14 +104,16 @@ const Header = () => {
 
         {/* Desktop CTA + Mobile Toggle */}
         <div className="flex items-center gap-3">
-          <button
-            type="button"
-            onClick={() => handleNavigate('contact')}
-            className="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-black/45 backdrop-blur-md border border-white/25 text-white text-xs font-medium tracking-wide hover:bg-white hover:text-black transition-colors cursor-pointer"
-          >
-            Hire Me
-            <ArrowUpRight className="w-3.5 h-3.5" />
-          </button>
+          <Magnetic strength={0.2}>
+            <button
+              type="button"
+              onClick={() => handleNavigate('contact')}
+              className="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-black/45 backdrop-blur-md border border-white/25 text-white text-xs font-medium tracking-wide hover:bg-white hover:text-black transition-colors cursor-pointer"
+            >
+              Hire Me
+              <ArrowUpRight className="w-3.5 h-3.5" />
+            </button>
+          </Magnetic>
 
           <button
             type="button"
