@@ -51,8 +51,42 @@ export const navLinks = [
   { id: 'about', label: 'About' },
   { id: 'expertise', label: 'Expertise' },
   { id: 'projects', label: 'Projects' },
-  { id: 'journey', label: 'Journey' },
+  { id: 'experience', label: 'Experience' },
+  { id: 'education', label: 'Education' },
   { id: 'contact', label: 'Contact' },
+];
+
+export const heroChapters = [
+  {
+    id: '01',
+    eyebrowPrefix: "HI, I'M ",
+    eyebrowName: 'BHAVENDRA',
+    titleTop: 'CREATIVE',
+    titleBottom: 'DEVELOPER',
+    tag: '// TURNING IDEAS INTO REALITY',
+    blurb:
+      'Building digital experiences through code & creativity—fast, responsive web applications built with modern tech stacks.',
+  },
+  {
+    id: '02',
+    eyebrowPrefix: "HI, I'M ",
+    eyebrowName: 'BHAVENDRA',
+    titleTop: 'FULL STACK',
+    titleBottom: 'ENGINEER',
+    tag: '// END-TO-END ARCHITECTURE',
+    blurb:
+      "I'm Bhavendra Kumar, a developer and problem solver building meaningful MERN products from interface to API.",
+  },
+  {
+    id: '03',
+    eyebrowPrefix: "HI, I'M ",
+    eyebrowName: 'BHAVENDRA',
+    titleTop: 'PROBLEM',
+    titleBottom: 'SOLVER',
+    tag: '// CODE & CREATIVITY',
+    blurb:
+      'Translating real-world requirements into clean user experiences, dependable APIs, and scalable full-stack products.',
+  },
 ];
 
 export const profilePillars = [
@@ -265,19 +299,10 @@ export const projects = [
   },
 ];
 
-export const journeyTimeline = [
-  {
-    period: '2024 – 2028',
-    category: 'EDUCATION',
-    title: 'B.Tech in Computer Science (Software Product Engineering)',
-    org: 'Kalasalingam University · Kalvium UG Program (Krishnankovil)',
-    points: [
-      'Building strong foundations in computer science, data structures, algorithms, and end-to-end software product engineering.',
-    ],
-  },
+export const experienceItems = [
   {
     period: 'AUG 2024 – MAR 2026',
-    category: 'DEVELOPMENT EXPERIENCE',
+    category: 'WORK-INTEGRATED INTERNSHIP',
     title: 'Work-Integrated Learning Intern',
     org: 'Kalvium',
     points: [
@@ -294,6 +319,20 @@ export const journeyTimeline = [
     points: [
       'Achieved Top 5% placement in Coding Blocks competitions, demonstrating strong data structures and problem-solving capability.',
       'Served as Web Developer Lead, coordinating technical events, speaker sessions, and collaborative student engineering initiatives.',
+    ],
+  },
+];
+
+export const educationItems = [
+  {
+    period: '2024 – 2028',
+    category: 'UNDERGRADUATE DEGREE',
+    degree: 'B.Tech in Computer Science (Software Product Engineering)',
+    institution: 'Kalasalingam University · Kalvium UG Program',
+    location: 'Krishnankovil, India',
+    highlights: [
+      'Core curriculum centered on computer science, data structures, algorithms, and full-stack software product engineering.',
+      'Applied work-integrated learning model combining university engineering foundations with real-world application delivery.',
     ],
   },
 ];

@@ -65,15 +65,15 @@ const Header = () => {
       className={`fixed top-0 left-0 w-full z-50 transition-all duration-500 ${
         isScrolled
           ? 'bg-[#050505]/85 backdrop-blur-xl border-b border-white/10 py-3.5'
-          : 'bg-gradient-to-b from-[#050505]/85 to-transparent py-5'
+          : 'bg-gradient-to-b from-[#050505]/75 via-[#050505]/30 to-transparent py-5'
       }`}
     >
-      <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 flex items-center justify-between">
+      <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-14 flex items-center justify-between">
         {/* Brand Wordmark */}
         <button
           type="button"
           onClick={() => handleNavigate('home')}
-          className="font-display text-xl sm:text-2xl font-bold tracking-tight text-white hover:opacity-80 transition-opacity cursor-pointer"
+          className="font-display text-xl sm:text-2xl font-bold tracking-tight text-white hover:opacity-80 transition-opacity cursor-pointer drop-shadow-[0_2px_10px_rgba(0,0,0,0.65)]"
         >
           {profile.brand}
         </button>
@@ -85,8 +85,8 @@ const Header = () => {
               key={item.id}
               type="button"
               onClick={() => handleNavigate(item.id)}
-              className={`relative text-xs font-medium tracking-wide transition-colors cursor-pointer py-1 ${
-                activeId === item.id ? 'text-white' : 'text-zinc-400 hover:text-white'
+              className={`relative text-xs font-medium tracking-wide transition-colors cursor-pointer py-1 drop-shadow-[0_1px_6px_rgba(0,0,0,0.75)] ${
+                activeId === item.id ? 'text-white' : 'text-zinc-300 hover:text-white'
               }`}
             >
               {item.label}
@@ -106,9 +106,9 @@ const Header = () => {
           <button
             type="button"
             onClick={() => handleNavigate('contact')}
-            className="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white text-black text-xs font-semibold tracking-wide hover:bg-zinc-200 transition-colors cursor-pointer"
+            className="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-black/45 backdrop-blur-md border border-white/25 text-white text-xs font-medium tracking-wide hover:bg-white hover:text-black transition-colors cursor-pointer"
           >
-            Contact Me
+            Hire Me
             <ArrowUpRight className="w-3.5 h-3.5" />
           </button>
 

@@ -5,7 +5,8 @@ import About from './About';
 import Services from './Services';
 import Skills from './Skills';
 import Projects from './Projects';
-import Journey from './Journey';
+import Experience from './Experience';
+import Education from './Education';
 import Contact from './Contact';
 import Footer from './Footer';
 
@@ -19,7 +20,8 @@ const Hero = () => {
         <Services />
         <Skills />
         <Projects />
-        <Journey />
+        <Experience />
+        <Education />
         <Contact />
       </main>
       <Footer />

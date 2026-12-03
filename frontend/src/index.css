@@ -2,6 +2,7 @@
 
 @theme {
   --font-display: "Syne", sans-serif;
+  --font-hero: "Space Grotesk", "Inter", sans-serif;
   --font-sans: "Inter", system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 }
@@ -19,6 +20,7 @@
 /* Custom dark scrollbar */
 ::-webkit-scrollbar {
   width: 6px;
+  height: 5px;
 }
 ::-webkit-scrollbar-track {
   background: #050505;
@@ -31,14 +33,33 @@
   background: #52525b;
 }
 
-/* Editorial studio spotlight background for hero */
-.studio-spotlight {
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Editorial studio spotlight background matching reference */
+.hero-studio-backdrop {
   background: radial-gradient(
-    circle at 50% 48%,
-    rgba(212, 212, 216, 0.24) 0%,
-    rgba(113, 113, 122, 0.14) 24%,
-    rgba(24, 24, 27, 0.08) 46%,
-    rgba(5, 5, 5, 0) 70%
+    ellipse 56% 68% at 50% 44%,
+    rgba(226, 228, 232, 0.92) 0%,
+    rgba(170, 174, 180, 0.72) 26%,
+    rgba(72, 74, 80, 0.44) 50%,
+    rgba(16, 16, 19, 0.9) 76%,
+    #050505 100%
+  );
+}
+
+.portrait-bottom-fade {
+  mask-image: linear-gradient(to bottom, black 74%, rgba(0, 0, 0, 0.85) 86%, transparent 100%);
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    black 74%,
+    rgba(0, 0, 0, 0.85) 86%,
+    transparent 100%
   );
 }
 
