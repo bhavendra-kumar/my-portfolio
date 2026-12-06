@@ -101,9 +101,9 @@ const HeroSection = () => {
         onComplete: () => {
           if (portraitAmbientRef.current) {
             ambientTweenRef.current = gsap.to(portraitAmbientRef.current, {
-              y: -7,
-              scale: 1.008,
-              duration: 2.8,
+              y: -10,
+              scale: 1.012,
+              duration: 2.3,
               repeat: -1,
               yoyo: true,
               ease: 'sine.inOut',
@@ -330,7 +330,7 @@ const HeroSection = () => {
     <section
       ref={sectionRef}
       id="home"
-      className="relative min-h-screen lg:h-screen w-full overflow-hidden bg-[#050505]"
+      className="relative z-[5] min-h-screen lg:h-screen w-full overflow-hidden bg-[#050505]"
     >
       {/* Animated Studio Radial Backdrop + Soft Light Pulse */}
       <div

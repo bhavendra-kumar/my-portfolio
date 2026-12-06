@@ -70,7 +70,7 @@ const Footer = () => {
   return (
     <footer
       ref={footerRef}
-      className="bg-[#050505] border-t border-white/[0.08] pt-12 sm:pt-14 pb-8 sm:pb-10 px-5 sm:px-8 lg:px-12 overflow-hidden"
+      className="bg-[#050505]/70 backdrop-blur-sm border-t border-white/[0.08] pt-12 sm:pt-14 pb-8 sm:pb-10 px-5 sm:px-8 lg:px-12 overflow-hidden"
     >
       <div className="max-w-7xl mx-auto">
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-8 pb-12 text-xs">

@@ -18,12 +18,12 @@ const Education = () => {
     const ctx = gsap.context(() => {
       gsap.fromTo(
         '.education-reveal',
-        { y: 20, opacity: 0 },
+        { y: 34, opacity: 0 },
         {
           y: 0,
           opacity: 1,
-          duration: 0.44,
-          stagger: 0.06,
+          duration: 0.6,
+          stagger: 0.08,
           ease: 'power3.out',
           clearProps: 'transform,opacity',
           scrollTrigger: {
@@ -51,11 +51,15 @@ const Education = () => {
     <section
       ref={sectionRef}
       id="education"
-      className="py-14 sm:py-16 lg:py-20 px-5 sm:px-8 lg:px-12 bg-[#050505] border-t border-white/[0.06]"
+      className="relative overflow-hidden py-14 sm:py-16 lg:py-20 px-5 sm:px-8 lg:px-12 bg-transparent border-t border-white/[0.06]"
     >
-      <div className="max-w-7xl mx-auto">
+      <div
+        aria-hidden="true"
+        className="section-aura pointer-events-none absolute top-12 right-[-6%] w-[28rem] h-[28rem] rounded-full bg-[radial-gradient(circle,rgba(255,255,255,0.055)_0%,transparent_70%)] blur-2xl"
+      />
+      <div className="relative z-[2] max-w-7xl mx-auto">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 sm:gap-6 mb-10 sm:mb-14">
-          <div>
+          <div className="education-reveal">
             <p className="font-mono text-xs tracking-[0.25em] text-zinc-500 uppercase mb-3">
               // 05. EDUCATION
             </p>
@@ -63,7 +67,7 @@ const Education = () => {
               Education &amp; Certifications
             </h2>
           </div>
-          <p className="text-sm text-zinc-400 max-w-md leading-relaxed">
+          <p className="education-reveal text-sm text-zinc-400 max-w-md leading-relaxed">
             Academic foundations in software product engineering alongside verified industry certifications.
           </p>
         </div>
@@ -74,7 +78,7 @@ const Education = () => {
             <SpotlightTiltCard
               key={edu.degree}
               tiltMax={2.5}
-              className="education-reveal rounded-3xl bg-[#0c0c0e] border border-white/10 hover:border-white/25 p-5 sm:p-8 lg:p-10 transition-colors"
+              className="education-reveal rounded-3xl bg-[#0c0c0e]/85 backdrop-blur-md border border-white/10 hover:border-white/25 p-5 sm:p-8 lg:p-10 transition-colors"
             >
               <div className="relative z-[2]">
                 <div className="flex flex-wrap items-center justify-between gap-3 mb-5">
@@ -122,7 +126,7 @@ const Education = () => {
 
         {/* Verified Certificates Sub-section */}
         <div>
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-8">
+          <div className="education-reveal flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-8">
             <div>
               <p className="font-mono text-xs tracking-[0.22em] text-zinc-500 uppercase mb-2">
                 // VERIFIED CREDENTIALS
@@ -141,7 +145,7 @@ const Education = () => {
               <SpotlightTiltCard
                 key={cert.title}
                 tiltMax={4}
-                className="education-reveal rounded-3xl bg-[#0c0c0e] border border-white/10 hover:border-white/30 transition-colors"
+                className="education-reveal rounded-3xl bg-[#0c0c0e]/85 backdrop-blur-md border border-white/10 hover:border-white/30 transition-colors"
               >
                 <button
                   type="button"

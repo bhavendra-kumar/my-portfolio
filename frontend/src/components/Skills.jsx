@@ -1,13 +1,44 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import SpotlightTiltCard from './SpotlightTiltCard';
+import { gsap } from '../utils/animations';
 import {
   allVerifiedSkills,
   skillCategories,
 } from '../constants/data';
 
 const Skills = () => {
+  const sectionRef = useRef(null);
   const [selectedCategory, setSelectedCategory] = useState('All');
+
+  useEffect(() => {
+    const prefersReduced = window.matchMedia(
+      '(prefers-reduced-motion: reduce)'
+    ).matches;
+    if (prefersReduced || !sectionRef.current) return undefined;
+
+    const ctx = gsap.context(() => {
+      gsap.fromTo(
+        '.skills-reveal',
+        { y: 32, opacity: 0 },
+        {
+          y: 0,
+          opacity: 1,
+          duration: 0.6,
+          stagger: 0.09,
+          ease: 'power3.out',
+          clearProps: 'transform,opacity',
+          scrollTrigger: {
+            trigger: sectionRef.current,
+            start: 'top 88%',
+            once: true,
+          },
+        }
+      );
+    }, sectionRef);
+
+    return () => ctx.revert();
+  }, []);
 
   const visibleGroups =
     selectedCategory === 'All'
@@ -17,11 +48,14 @@ const Skills = () => {
   const tabs = ['All', ...skillCategories.map((g) => g.category)];
 
   return (
-    <div className="pt-6 sm:pt-10 pb-14 sm:pb-16 lg:pb-20 bg-[#050505] overflow-hidden">
+    <div
+      ref={sectionRef}
+      className="relative pt-6 sm:pt-10 pb-14 sm:pb-16 lg:pb-20 bg-transparent overflow-hidden"
+    >
       <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
         {/* Heading + Animated Category Filter Tabs */}
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10 pt-10 border-t border-white/[0.06]">
-          <div>
+          <div className="skills-reveal">
             <p className="font-mono text-xs tracking-[0.25em] text-zinc-500 uppercase mb-2.5">
               // TECH STACK
             </p>
@@ -33,7 +67,7 @@ const Skills = () => {
           <div
             role="tablist"
             aria-label="Filter technologies by category"
-            className="flex flex-wrap gap-2"
+            className="skills-reveal flex flex-wrap gap-2"
           >
             {tabs.map((tab) => {
               const active = selectedCategory === tab;
@@ -82,7 +116,7 @@ const Skills = () => {
                 <SpotlightTiltCard
                   tiltMax={4}
                   spotlightColor="rgba(255, 255, 255, 0.09)"
-                  className="h-full rounded-3xl bg-[#0c0c0e] border border-white/10 hover:border-white/30 p-5 sm:p-6 flex flex-col justify-between transition-colors"
+                  className="h-full rounded-3xl bg-[#0c0c0e]/85 backdrop-blur-md border border-white/10 hover:border-white/30 p-5 sm:p-6 flex flex-col justify-between transition-colors"
                 >
                   <div className="relative z-[2]">
                     <div className="flex items-center justify-between mb-3">
@@ -145,7 +179,7 @@ const Skills = () => {
                 href={skill.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="shrink-0 inline-flex items-center gap-2.5 px-4 py-2.5 rounded-xl bg-[#0c0c0e] border border-white/10 hover:border-white/30 hover:bg-white/[0.05] transition-colors"
+                className="shrink-0 inline-flex items-center gap-2.5 px-4 py-2.5 rounded-xl bg-[#0c0c0e]/85 backdrop-blur-md border border-white/10 hover:border-white/30 hover:bg-white/[0.05] transition-colors"
               >
                 <Icon className="w-4 h-4 text-zinc-400" />
                 <span className="font-mono text-xs text-zinc-300 whitespace-nowrap">

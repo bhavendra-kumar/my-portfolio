@@ -33,12 +33,12 @@ const Services = () => {
 
       tl.fromTo(
         '.ai-header-reveal',
-        { y: 18, opacity: 0 },
+        { y: 30, opacity: 0 },
         {
           y: 0,
           opacity: 1,
-          duration: 0.48,
-          stagger: 0.06,
+          duration: 0.58,
+          stagger: 0.08,
           clearProps: 'transform,opacity',
         },
         0
@@ -46,12 +46,12 @@ const Services = () => {
 
       tl.fromTo(
         '.ai-card',
-        { y: 24, opacity: 0 },
+        { y: 38, opacity: 0 },
         {
           y: 0,
           opacity: 1,
-          duration: 0.52,
-          stagger: 0.09,
+          duration: 0.62,
+          stagger: 0.11,
           clearProps: 'transform,opacity',
         },
         0.12
@@ -132,9 +132,13 @@ const Services = () => {
     <section
       ref={sectionRef}
       id="expertise"
-      className="pt-14 sm:pt-16 lg:pt-20 pb-10 px-5 sm:px-8 lg:px-12 bg-[#050505] border-t border-white/[0.06] overflow-hidden"
+      className="relative pt-14 sm:pt-16 lg:pt-20 pb-10 px-5 sm:px-8 lg:px-12 bg-transparent border-t border-white/[0.06] overflow-hidden"
     >
-      <div className="max-w-7xl mx-auto">
+      <div
+        aria-hidden="true"
+        className="section-aura pointer-events-none absolute top-12 right-[-6%] w-[30rem] h-[30rem] rounded-full bg-[radial-gradient(circle,rgba(255,255,255,0.055)_0%,transparent_70%)] blur-2xl"
+      />
+      <div className="relative z-[2] max-w-7xl mx-auto">
         {/* Section Identity Header */}
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-5 sm:gap-8 mb-10 sm:mb-14">
           <div className="max-w-2xl">
@@ -165,7 +169,7 @@ const Services = () => {
                 <SpotlightTiltCard
                   tiltMax={3.2}
                   spotlightColor="rgba(255, 255, 255, 0.085)"
-                  className="ai-card group relative w-full h-full lg:min-h-[340px] rounded-3xl bg-[#0c0c0e]/95 backdrop-blur-sm border border-white/[0.09] hover:border-white/30 hover:shadow-[0_18px_48px_rgba(255,255,255,0.04)] p-6 sm:p-7 lg:p-8 flex flex-col justify-between overflow-hidden transition-all duration-300"
+                  className="ai-card group relative w-full h-full lg:min-h-[340px] rounded-3xl bg-[#0c0c0e]/85 backdrop-blur-md border border-white/[0.09] hover:border-white/30 hover:shadow-[0_18px_48px_rgba(255,255,255,0.04)] p-6 sm:p-7 lg:p-8 flex flex-col justify-between overflow-hidden transition-all duration-300"
                 >
                   {/* Top hairline glow on hover */}
                   <div
@@ -238,7 +242,7 @@ const Services = () => {
         </div>
 
         {/* Secondary Visual: 4-Stage AI Development Approach */}
-        <div className="mt-8 sm:mt-10 rounded-3xl bg-[#0c0c0e]/90 border border-white/[0.09] p-5 sm:p-8">
+        <div className="mt-8 sm:mt-10 rounded-3xl bg-[#0c0c0e]/85 backdrop-blur-md border border-white/[0.09] p-5 sm:p-8">
           <div className="ai-header-reveal flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-7 sm:mb-8">
             <p className="font-mono text-[11px] tracking-[0.22em] text-zinc-400 uppercase">
               // MY AI DEVELOPMENT APPROACH

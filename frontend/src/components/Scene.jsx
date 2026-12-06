@@ -73,18 +73,18 @@ const StudioOrbitalStage = ({ pointerRef }) => {
 
     // Lively independent ring speeds
     if (outerRingRef.current) {
-      outerRingRef.current.rotation.z = t * 0.36;
-      outerRingRef.current.rotation.y = 0.22 + Math.sin(t * 0.45) * 0.18;
+      outerRingRef.current.rotation.z = t * 0.46;
+      outerRingRef.current.rotation.y = 0.22 + Math.sin(t * 0.6) * 0.22;
     }
 
     if (innerRingRef.current) {
-      innerRingRef.current.rotation.z = -t * 0.48;
-      innerRingRef.current.rotation.x = 1.08 + Math.cos(t * 0.5) * 0.16;
+      innerRingRef.current.rotation.z = -t * 0.6;
+      innerRingRef.current.rotation.x = 1.08 + Math.cos(t * 0.65) * 0.2;
     }
 
     if (horizonRingRef.current) {
-      horizonRingRef.current.rotation.z = t * 0.22;
-      horizonRingRef.current.rotation.y = 0.14 - Math.sin(t * 0.38) * 0.14;
+      horizonRingRef.current.rotation.z = t * 0.3;
+      horizonRingRef.current.rotation.y = 0.14 - Math.sin(t * 0.48) * 0.18;
     }
 
     // Active floating & tumbling diamond facets
@@ -92,10 +92,10 @@ const StudioOrbitalStage = ({ pointerRef }) => {
       facetsRef.current.children.forEach((child, idx) => {
         const cfg = facetConfigs[idx];
         if (!cfg) return;
-        child.rotation.x = t * cfg.speed + cfg.phase;
-        child.rotation.y = t * (cfg.speed * 1.25) + cfg.phase;
-        child.position.y = cfg.base[1] + Math.sin(t * 1.5 + cfg.phase) * 0.18;
-        child.position.z = cfg.base[2] + Math.cos(t * 1.2 + cfg.phase) * 0.24;
+        child.rotation.x = t * cfg.speed * 1.3 + cfg.phase;
+        child.rotation.y = t * (cfg.speed * 1.5) + cfg.phase;
+        child.position.y = cfg.base[1] + Math.sin(t * 1.85 + cfg.phase) * 0.24;
+        child.position.z = cfg.base[2] + Math.cos(t * 1.5 + cfg.phase) * 0.3;
       });
     }
 

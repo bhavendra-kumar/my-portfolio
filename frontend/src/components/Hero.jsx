@@ -1,6 +1,7 @@
 import React from 'react';
 import PageIntro from './PageIntro';
 import ScrollProgress from './ScrollProgress';
+import AmbientBackground from './AmbientBackground';
 import Header from './Header';
 import HeroSection from './HeroSection';
 import About from './About';
@@ -17,8 +18,9 @@ const Hero = () => {
     <div className="relative bg-[#050505] text-zinc-100 min-h-screen">
       <PageIntro />
       <ScrollProgress />
+      <AmbientBackground />
       <Header />
-      <main>
+      <main className="relative z-[2]">
         <HeroSection />
         <About />
         <Services />
@@ -28,7 +30,9 @@ const Hero = () => {
         <Education />
         <Contact />
       </main>
-      <Footer />
+      <div className="relative z-[2]">
+        <Footer />
+      </div>
     </div>
   );
 };

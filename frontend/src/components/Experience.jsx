@@ -53,12 +53,12 @@ const Experience = () => {
 
       gsap.fromTo(
         '.experience-reveal',
-        { y: 20, opacity: 0 },
+        { y: 34, opacity: 0 },
         {
           y: 0,
           opacity: 1,
-          duration: 0.44,
-          stagger: 0.07,
+          duration: 0.62,
+          stagger: 0.1,
           ease: 'power3.out',
           clearProps: 'transform,opacity',
           scrollTrigger: {
@@ -95,11 +95,15 @@ const Experience = () => {
     <section
       ref={sectionRef}
       id="experience"
-      className="py-14 sm:py-16 lg:py-20 px-5 sm:px-8 lg:px-12 bg-[#050505] border-t border-white/[0.06]"
+      className="relative overflow-hidden py-14 sm:py-16 lg:py-20 px-5 sm:px-8 lg:px-12 bg-transparent border-t border-white/[0.06]"
     >
-      <div className="max-w-7xl mx-auto">
+      <div
+        aria-hidden="true"
+        className="section-aura pointer-events-none absolute top-16 left-[-6%] w-[28rem] h-[28rem] rounded-full bg-[radial-gradient(circle,rgba(255,255,255,0.055)_0%,transparent_70%)] blur-2xl"
+      />
+      <div className="relative z-[2] max-w-7xl mx-auto">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 sm:gap-6 mb-10 sm:mb-14">
-          <div>
+          <div className="experience-reveal">
             <p className="font-mono text-xs tracking-[0.25em] text-zinc-500 uppercase mb-3">
               // 04. EXPERIENCE
             </p>
@@ -107,7 +111,7 @@ const Experience = () => {
               Experience &amp; Milestones
             </h2>
           </div>
-          <p className="text-sm text-zinc-400 max-w-md leading-relaxed">
+          <p className="experience-reveal text-sm text-zinc-400 max-w-md leading-relaxed">
             Hands-on internship experience across full-stack application engineering and applied AI workflows.
           </p>
         </div>
@@ -129,11 +133,11 @@ const Experience = () => {
             const Icon = idx === 0 ? Briefcase : Sparkles;
             return (
               <div key={item.title} className="experience-reveal relative">
-                <span className="timeline-dot absolute -left-[29px] sm:-left-[45px] top-6 w-2.5 h-2.5 rounded-full bg-white ring-4 ring-[#050505] shadow-[0_0_12px_rgba(255,255,255,0.65)]" />
+                <span className="timeline-dot absolute -left-[29px] sm:-left-[45px] top-6 w-2.5 h-2.5 rounded-full bg-white ring-4 ring-[#050505] shadow-[0_0_12px_rgba(255,255,255,0.65)] animate-pulse" />
 
                 <SpotlightTiltCard
                   enableTilt={false}
-                  className="rounded-3xl bg-[#0c0c0e] border border-white/10 hover:border-white/25 p-5 sm:p-8 transition-colors"
+                  className="rounded-3xl bg-[#0c0c0e]/85 backdrop-blur-md border border-white/10 hover:border-white/25 p-5 sm:p-8 transition-colors"
                 >
                   <div className="relative z-[2]">
                     <div className="flex flex-wrap items-center justify-between gap-2 mb-4">

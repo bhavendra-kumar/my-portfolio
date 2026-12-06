@@ -24,12 +24,12 @@ const About = () => {
     const ctx = gsap.context(() => {
       gsap.fromTo(
         '.about-reveal',
-        { y: 20, opacity: 0 },
+        { y: 34, opacity: 0 },
         {
           y: 0,
           opacity: 1,
-          duration: 0.45,
-          stagger: 0.05,
+          duration: 0.62,
+          stagger: 0.08,
           ease: 'power3.out',
           clearProps: 'transform,opacity',
           scrollTrigger: {
@@ -66,14 +66,19 @@ const About = () => {
     <section
       ref={sectionRef}
       id="about"
-      className="relative py-14 sm:py-16 lg:py-20 px-5 sm:px-8 lg:px-12 bg-[#050505] border-t border-white/[0.06]"
+      className="relative overflow-hidden py-14 sm:py-16 lg:py-20 px-5 sm:px-8 lg:px-12 bg-transparent border-t border-white/[0.06]"
     >
-      <div className="max-w-7xl mx-auto space-y-12">
+      {/* Subtle studio aura behind About portrait */}
+      <div
+        aria-hidden="true"
+        className="section-aura pointer-events-none absolute -top-12 left-[-8%] w-[28rem] h-[28rem] rounded-full bg-[radial-gradient(circle,rgba(255,255,255,0.06)_0%,transparent_70%)] blur-2xl"
+      />
+      <div className="relative z-[2] max-w-7xl mx-auto space-y-12">
         {/* Top Row: Desk Portrait + Personal Introduction */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-stretch">
           <SpotlightTiltCard
             tiltMax={3}
-            className="about-reveal lg:col-span-5 rounded-3xl bg-[#0c0c0e] border border-white/10 hover:border-white/25 p-4 flex flex-col justify-between group overflow-hidden"
+            className="about-reveal lg:col-span-5 rounded-3xl bg-[#0c0c0e]/85 backdrop-blur-md border border-white/10 hover:border-white/25 p-4 flex flex-col justify-between group overflow-hidden"
           >
             <div className="relative z-[2] rounded-2xl overflow-hidden aspect-[5/4] lg:aspect-auto lg:h-full min-h-[280px] bg-zinc-900">
               <img
@@ -117,7 +122,7 @@ const About = () => {
               {/* Builder Philosophy Quote */}
               <SpotlightTiltCard
                 enableTilt={false}
-                className="about-reveal rounded-2xl bg-[#0c0c0e] border border-white/10 hover:border-white/25 p-5 max-w-2xl transition-colors"
+                className="about-reveal rounded-2xl bg-[#0c0c0e]/85 backdrop-blur-md border border-white/10 hover:border-white/25 p-5 max-w-2xl transition-colors"
               >
                 <div className="relative z-[2] flex items-start gap-3.5">
                   <Sparkles className="w-4 h-4 text-zinc-300 mt-1 shrink-0" />
@@ -152,7 +157,7 @@ const About = () => {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
           <SpotlightTiltCard
             enableTilt={false}
-            className="about-reveal lg:col-span-5 rounded-3xl bg-[#0c0c0e] border border-white/10 hover:border-white/25 p-5 sm:p-7 transition-colors"
+            className="about-reveal lg:col-span-5 rounded-3xl bg-[#0c0c0e]/85 backdrop-blur-md border border-white/10 hover:border-white/25 p-5 sm:p-7 transition-colors"
           >
             <div className="relative z-[2] space-y-4">
               <div className="flex items-center gap-2 font-mono text-xs tracking-[0.2em] text-zinc-400 uppercase">
@@ -175,7 +180,7 @@ const About = () => {
 
           <SpotlightTiltCard
             enableTilt={false}
-            className="about-reveal lg:col-span-7 rounded-3xl bg-[#0c0c0e] border border-white/10 hover:border-white/25 p-5 sm:p-7 transition-colors"
+            className="about-reveal lg:col-span-7 rounded-3xl bg-[#0c0c0e]/85 backdrop-blur-md border border-white/10 hover:border-white/25 p-5 sm:p-7 transition-colors"
           >
             <div className="relative z-[2] space-y-4">
               <div className="flex items-center gap-2 font-mono text-xs tracking-[0.2em] text-zinc-400 uppercase">

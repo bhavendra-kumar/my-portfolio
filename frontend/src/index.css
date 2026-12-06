@@ -93,8 +93,75 @@
 
 @media (prefers-reduced-motion: reduce) {
   .hero-studio-backdrop,
-  .hero-light-pulse {
+  .hero-light-pulse,
+  .ambient-orb-primary,
+  .ambient-orb-secondary {
     animation: none;
+  }
+}
+
+/* Global lower-section monochrome living studio atmosphere */
+.ambient-grid-pattern {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.12) 1px, transparent 1px);
+  background-size: 28px 28px;
+  opacity: 0.56;
+  mask-image: radial-gradient(ellipse 80% 74% at 50% 50%, black 38%, transparent 100%);
+  -webkit-mask-image: radial-gradient(
+    ellipse 80% 74% at 50% 50%,
+    black 38%,
+    transparent 100%
+  );
+}
+
+.ambient-orb-primary {
+  background: radial-gradient(
+    circle,
+    rgba(255, 255, 255, 0.15) 0%,
+    rgba(161, 161, 170, 0.065) 42%,
+    transparent 70%
+  );
+  animation: orb-drift-a 7.5s ease-in-out infinite alternate;
+}
+
+.ambient-orb-secondary {
+  background: radial-gradient(
+    circle,
+    rgba(212, 212, 216, 0.13) 0%,
+    rgba(113, 113, 122, 0.055) 44%,
+    transparent 72%
+  );
+  animation: orb-drift-b 9s ease-in-out infinite alternate;
+}
+
+.section-aura {
+  animation: orb-drift-a 6s ease-in-out infinite alternate;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .section-aura {
+    animation: none;
+  }
+}
+
+@keyframes orb-drift-a {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.72;
+  }
+  100% {
+    transform: translate3d(14vw, 12vh, 0) scale(1.22);
+    opacity: 1;
+  }
+}
+
+@keyframes orb-drift-b {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1.06);
+    opacity: 0.68;
+  }
+  100% {
+    transform: translate3d(-14vw, -12vh, 0) scale(0.92);
+    opacity: 1;
   }
 }
 
@@ -119,7 +186,7 @@
 }
 
 .animate-marquee-left {
-  animation: marquee-left 22s linear infinite;
+  animation: marquee-left 16s linear infinite;
 }
 
 .marquee-track:hover .animate-marquee-left {

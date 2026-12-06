@@ -181,12 +181,12 @@ const Projects = () => {
     const ctx = gsap.context(() => {
       gsap.fromTo(
         '.project-heading-reveal',
-        { y: 18, opacity: 0 },
+        { y: 30, opacity: 0 },
         {
           y: 0,
           opacity: 1,
-          duration: 0.42,
-          stagger: 0.05,
+          duration: 0.56,
+          stagger: 0.07,
           ease: 'power3.out',
           clearProps: 'transform,opacity',
           scrollTrigger: {
@@ -199,12 +199,12 @@ const Projects = () => {
 
       gsap.fromTo(
         '.project-card-item',
-        { y: 20, opacity: 0 },
+        { y: 36, opacity: 0 },
         {
           y: 0,
           opacity: 1,
-          duration: 0.46,
-          stagger: 0.08,
+          duration: 0.62,
+          stagger: 0.1,
           ease: 'power3.out',
           clearProps: 'transform,opacity',
           scrollTrigger: {
@@ -241,9 +241,13 @@ const Projects = () => {
     <section
       ref={sectionRef}
       id="projects"
-      className="py-14 sm:py-16 lg:py-20 px-5 sm:px-8 lg:px-12 bg-[#050505] border-t border-white/[0.06] overflow-hidden"
+      className="relative py-14 sm:py-16 lg:py-20 px-5 sm:px-8 lg:px-12 bg-transparent border-t border-white/[0.06] overflow-hidden"
     >
-      <div className="max-w-7xl mx-auto">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[42rem] h-[24rem] rounded-full bg-[radial-gradient(ellipse,rgba(255,255,255,0.045)_0%,transparent_70%)] blur-2xl"
+      />
+      <div className="relative z-[2] max-w-7xl mx-auto">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 sm:gap-5 mb-7 sm:mb-8">
           <div>
             <p className="project-heading-reveal font-mono text-xs tracking-[0.25em] text-zinc-500 uppercase mb-2.5">
@@ -344,7 +348,7 @@ const Projects = () => {
               <SpotlightTiltCard
                 tiltMax={3.5}
                 spotlightColor="rgba(255, 255, 255, 0.085)"
-                className="project-card-item w-full group rounded-3xl bg-[#0c0c0e] border border-white/10 hover:border-white/30 transition-colors overflow-hidden flex flex-col justify-between"
+                className="project-card-item w-full group rounded-3xl bg-[#0c0c0e]/85 backdrop-blur-md border border-white/10 hover:border-white/30 transition-colors overflow-hidden flex flex-col justify-between"
               >
                 <div className="relative z-[2]">
                   {/* Top Meta Header */}
