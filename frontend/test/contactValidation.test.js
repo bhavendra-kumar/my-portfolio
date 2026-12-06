@@ -4,6 +4,7 @@ import {
   ATTACHMENT_LIMITS,
   GENERIC_FAILURE_MESSAGE,
   SUCCESS_MESSAGE,
+  resolveContactEndpoint,
   submitContactRequest,
   validateContactAttachment,
   validateContactForm,
@@ -211,4 +212,25 @@ test('submitContactRequest sends optional attachment when present and omits it c
     },
   });
   assert.equal(withAttachmentBody.attachment.filename, 'spec.pdf');
+});
+
+test('resolveContactEndpoint normalizes Render root URL cleanly to /api/contact', () => {
+  assert.deepEqual(
+    resolveContactEndpoint({
+      contactApiUrl: 'https://my-portfolio-hm6v.onrender.com/',
+    }),
+    {
+      endpoint: 'https://my-portfolio-hm6v.onrender.com/api/contact',
+      isFormspree: false,
+    }
+  );
+  assert.deepEqual(
+    resolveContactEndpoint({
+      contactApiUrl: 'https://my-portfolio-hm6v.onrender.com/api/contact',
+    }),
+    {
+      endpoint: 'https://my-portfolio-hm6v.onrender.com/api/contact',
+      isFormspree: false,
+    }
+  );
 });

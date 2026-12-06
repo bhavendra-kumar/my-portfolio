@@ -1,6 +1,6 @@
 import React, { Suspense, lazy, useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { useLenis } from '@studio-freight/react-lenis';
+import { useLenis } from 'lenis/react';
 import { ArrowDown, ArrowUpRight, Download } from 'lucide-react';
 import { FaGithub, FaLinkedinIn } from 'react-icons/fa';
 import Magnetic from './Magnetic';

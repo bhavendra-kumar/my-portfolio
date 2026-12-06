@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { motion, AnimatePresence, useScroll, useMotionValueEvent } from 'framer-motion';
-import { useLenis } from '@studio-freight/react-lenis';
+import { useLenis } from 'lenis/react';
 import { ArrowUpRight, Menu, X } from 'lucide-react';
 import Magnetic from './Magnetic';
 import { gsap } from '../utils/animations';

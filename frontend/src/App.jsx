@@ -1,5 +1,5 @@
 import React, { useEffect } from 'react';
-import { ReactLenis, useLenis } from '@studio-freight/react-lenis';
+import { ReactLenis, useLenis } from 'lenis/react';
 import Hero from './components/Hero';
 import { gsap, ScrollTrigger } from './utils/animations';
 
@@ -36,7 +36,7 @@ const LenisGsapSync = () => {
 
 const App = () => {
   return (
-    <ReactLenis root autoRaf={false} options={{ lerp: 0.16, smoothWheel: true }}>
+    <ReactLenis root options={{ autoRaf: false, lerp: 0.16, smoothWheel: true }}>
       <LenisGsapSync />
       <Hero />
     </ReactLenis>

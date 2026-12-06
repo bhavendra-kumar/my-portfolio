@@ -161,6 +161,23 @@ export const validateContactForm = (values) => {
   };
 };
 
+export const resolveContactEndpoint = ({
+  formspreeEndpoint = '',
+  contactApiUrl = '',
+} = {}) => {
+  const formspree = String(formspreeEndpoint ?? '').trim();
+  if (formspree) return { endpoint: formspree, isFormspree: true };
+
+  const customApi = String(contactApiUrl ?? '').trim().replace(/\/+$/, '');
+  if (!customApi) return { endpoint: '/api/contact', isFormspree: false };
+
+  if (customApi.endsWith('/api/contact') || customApi.endsWith('/contact')) {
+    return { endpoint: customApi, isFormspree: false };
+  }
+
+  return { endpoint: `${customApi}/api/contact`, isFormspree: false };
+};
+
 export const submitContactRequest = async ({
   data,
   attachment = null,
@@ -168,12 +185,12 @@ export const submitContactRequest = async ({
   formspreeEndpoint = '',
   contactApiUrl = '',
   fetchImpl = globalThis.fetch,
-  timeoutMs = 20000,
+  timeoutMs = 45000,
 }) => {
-  const useFormspree = Boolean(formspreeEndpoint && formspreeEndpoint.trim());
-  const endpoint = useFormspree
-    ? formspreeEndpoint.trim()
-    : (contactApiUrl && contactApiUrl.trim()) || '/api/contact';
+  const { endpoint, isFormspree: useFormspree } = resolveContactEndpoint({
+    formspreeEndpoint,
+    contactApiUrl,
+  });
 
   const fullName = data.lastName
     ? `${data.firstName} ${data.lastName}`

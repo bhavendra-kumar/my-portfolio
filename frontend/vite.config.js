@@ -17,7 +17,7 @@ export default defineConfig({
       output: {
         manualChunks: {
           'three-vendor': ['three', '@react-three/fiber', '@react-three/drei'],
-          'motion-vendor': ['framer-motion', 'gsap', '@studio-freight/react-lenis'],
+          'motion-vendor': ['framer-motion', 'gsap', 'lenis'],
         },
       },
     },
