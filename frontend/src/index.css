@@ -1,1 +1,217 @@
 @import "tailwindcss";
+
+@theme {
+  --font-display: "Syne", sans-serif;
+  --font-hero: "Space Grotesk", "Inter", sans-serif;
+  --font-sans: "Inter", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html,
+  body {
+    background-color: #050505;
+    color: #f4f4f5;
+    font-family: var(--font-sans);
+    overflow-x: clip;
+  }
+
+  :focus-visible {
+    outline: 2px solid rgba(255, 255, 255, 0.72);
+    outline-offset: 3px;
+  }
+}
+
+/* Custom dark scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 5px;
+}
+::-webkit-scrollbar-track {
+  background: #050505;
+}
+::-webkit-scrollbar-thumb {
+  background: #27272a;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #52525b;
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Editorial studio spotlight background matching reference */
+.hero-studio-backdrop {
+  background: radial-gradient(
+    ellipse 56% 68% at 50% 44%,
+    rgba(226, 228, 232, 0.92) 0%,
+    rgba(170, 174, 180, 0.72) 26%,
+    rgba(72, 74, 80, 0.44) 50%,
+    rgba(16, 16, 19, 0.9) 76%,
+    #050505 100%
+  );
+  animation: studio-breathe 4.2s ease-in-out infinite alternate;
+}
+
+.hero-light-pulse {
+  background: radial-gradient(
+    circle at 50% 42%,
+    rgba(255, 255, 255, 0.3) 0%,
+    rgba(212, 212, 216, 0.14) 34%,
+    transparent 65%
+  );
+  animation: light-pulse 3.5s ease-in-out infinite alternate;
+}
+
+@keyframes studio-breathe {
+  0% {
+    transform: scale(1) translate3d(0, 0, 0);
+    filter: brightness(0.96);
+  }
+  100% {
+    transform: scale(1.04) translate3d(0, -1%, 0);
+    filter: brightness(1.06);
+  }
+}
+
+@keyframes light-pulse {
+  0% {
+    opacity: 0.55;
+    transform: scale(0.96);
+  }
+  100% {
+    opacity: 0.95;
+    transform: scale(1.06);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-studio-backdrop,
+  .hero-light-pulse,
+  .ambient-orb-primary,
+  .ambient-orb-secondary {
+    animation: none;
+  }
+}
+
+/* Global lower-section monochrome living studio atmosphere */
+.ambient-grid-pattern {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.12) 1px, transparent 1px);
+  background-size: 28px 28px;
+  opacity: 0.56;
+  mask-image: radial-gradient(ellipse 80% 74% at 50% 50%, black 38%, transparent 100%);
+  -webkit-mask-image: radial-gradient(
+    ellipse 80% 74% at 50% 50%,
+    black 38%,
+    transparent 100%
+  );
+}
+
+.ambient-orb-primary {
+  background: radial-gradient(
+    circle,
+    rgba(255, 255, 255, 0.15) 0%,
+    rgba(161, 161, 170, 0.065) 42%,
+    transparent 70%
+  );
+  animation: orb-drift-a 7.5s ease-in-out infinite alternate;
+}
+
+.ambient-orb-secondary {
+  background: radial-gradient(
+    circle,
+    rgba(212, 212, 216, 0.13) 0%,
+    rgba(113, 113, 122, 0.055) 44%,
+    transparent 72%
+  );
+  animation: orb-drift-b 9s ease-in-out infinite alternate;
+}
+
+.section-aura {
+  animation: orb-drift-a 6s ease-in-out infinite alternate;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .section-aura {
+    animation: none;
+  }
+}
+
+@keyframes orb-drift-a {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.72;
+  }
+  100% {
+    transform: translate3d(14vw, 12vh, 0) scale(1.22);
+    opacity: 1;
+  }
+}
+
+@keyframes orb-drift-b {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1.06);
+    opacity: 0.68;
+  }
+  100% {
+    transform: translate3d(-14vw, -12vh, 0) scale(0.92);
+    opacity: 1;
+  }
+}
+
+.portrait-bottom-fade {
+  mask-image: linear-gradient(to bottom, black 74%, rgba(0, 0, 0, 0.85) 86%, transparent 100%);
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    black 74%,
+    rgba(0, 0, 0, 0.85) 86%,
+    transparent 100%
+  );
+}
+
+/* Infinite smooth marquee strip */
+@keyframes marquee-left {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-marquee-left {
+  animation: marquee-left 16s linear infinite;
+}
+
+.marquee-track:hover .animate-marquee-left {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee-left {
+    animation: none;
+  }
+}
+
+.marquee-mask {
+  mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    black 10%,
+    black 90%,
+    transparent 100%
+  );
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    black 10%,
+    black 90%,
+    transparent 100%
+  );
+}
