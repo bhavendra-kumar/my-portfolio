@@ -4,6 +4,16 @@ import rateLimit from 'express-rate-limit';
 import { validateContactPayload } from './validation.js';
 import { createEnvMailer, ContactConfigError } from './contactService.js';
 
+const normalizeOrigin = (value) => {
+  const trimmed = String(value ?? '').trim().replace(/\/+$/, '');
+  if (!trimmed) return '';
+  try {
+    return new URL(trimmed).origin;
+  } catch {
+    return trimmed;
+  }
+};
+
 export const parseAllowedOrigins = (rawOrigins) => {
   const defaultOrigins = [
     'https://bhavendra-kumar-portfolio.netlify.app',
@@ -17,10 +27,8 @@ export const parseAllowedOrigins = (rawOrigins) => {
     return defaultOrigins;
   }
 
-  return rawOrigins
-    .split(',')
-    .map((origin) => origin.trim().replace(/\/+$/, ''))
-    .filter(Boolean);
+  const parsed = rawOrigins.split(',').map(normalizeOrigin).filter(Boolean);
+  return Array.from(new Set([...defaultOrigins, ...parsed]));
 };
 
 export const createContactApp = ({
