@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import nodemailer from 'nodemailer';
-import { createContactApp } from '../src/app.js';
+import { createContactApp, parseAllowedOrigins } from '../src/app.js';
 import {
   createContactMailer,
   createEnvMailer,
@@ -486,4 +486,13 @@ test('accepts optional safe PDF attachment via Resend and rejects unsafe extensi
   } finally {
     await close();
   }
+});
+
+test('parseAllowedOrigins always retains production Netlify origin and normalizes paths', () => {
+  const origins = parseAllowedOrigins(
+    'http://localhost:5175, https://custom.example.com/some/path/'
+  );
+  assert.ok(origins.includes('https://bhavendra-kumar-portfolio.netlify.app'));
+  assert.ok(origins.includes('http://localhost:5175'));
+  assert.ok(origins.includes('https://custom.example.com'));
 });
