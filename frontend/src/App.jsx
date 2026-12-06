@@ -36,7 +36,7 @@ const LenisGsapSync = () => {
 
 const App = () => {
   return (
-    <ReactLenis root autoRaf={false} options={{ lerp: 0.08, smoothWheel: true }}>
+    <ReactLenis root autoRaf={false} options={{ lerp: 0.16, smoothWheel: true }}>
       <LenisGsapSync />
       <Hero />
     </ReactLenis>

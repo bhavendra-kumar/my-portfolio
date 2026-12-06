@@ -1,7 +1,10 @@
 import React, { useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import SpotlightTiltCard from './SpotlightTiltCard';
-import { allVerifiedSkills, skillCategories } from '../constants/data';
+import {
+  allVerifiedSkills,
+  skillCategories,
+} from '../constants/data';
 
 const Skills = () => {
   const [selectedCategory, setSelectedCategory] = useState('All');
@@ -14,13 +17,13 @@ const Skills = () => {
   const tabs = ['All', ...skillCategories.map((g) => g.category)];
 
   return (
-    <div className="pt-12 pb-24 sm:pb-32 bg-[#050505] overflow-hidden">
+    <div className="pt-6 sm:pt-10 pb-14 sm:pb-16 lg:pb-20 bg-[#050505] overflow-hidden">
       <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
         {/* Heading + Animated Category Filter Tabs */}
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10 pt-10 border-t border-white/[0.06]">
           <div>
             <p className="font-mono text-xs tracking-[0.25em] text-zinc-500 uppercase mb-2.5">
-              // TECHNICAL STACK
+              // TECH STACK
             </p>
             <h3 className="font-display text-2xl sm:text-4xl font-bold text-white tracking-tight">
               Technologies I Work With
@@ -61,25 +64,25 @@ const Skills = () => {
           </div>
         </div>
 
-        {/* Categorized Interactive Cards with 3D Hover Tilt & Animated Entry */}
+        {/* Categorized Interactive Cards */}
         <motion.div
           layout
-          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 mb-14"
+          className="grid grid-cols-1 md:grid-cols-2 gap-5 mb-12"
         >
           <AnimatePresence mode="popLayout">
             {visibleGroups.map((group) => (
               <motion.div
                 key={group.category}
                 layout
-                initial={{ opacity: 0, y: 16, scale: 0.98 }}
+                initial={{ opacity: 0, y: 14, scale: 0.98 }}
                 animate={{ opacity: 1, y: 0, scale: 1 }}
                 exit={{ opacity: 0, scale: 0.96 }}
-                transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
+                transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
               >
                 <SpotlightTiltCard
-                  tiltMax={4.5}
+                  tiltMax={4}
                   spotlightColor="rgba(255, 255, 255, 0.09)"
-                  className="h-full rounded-3xl bg-[#0c0c0e] border border-white/10 hover:border-white/30 p-6 flex flex-col justify-between transition-colors"
+                  className="h-full rounded-3xl bg-[#0c0c0e] border border-white/10 hover:border-white/30 p-5 sm:p-6 flex flex-col justify-between transition-colors"
                 >
                   <div className="relative z-[2]">
                     <div className="flex items-center justify-between mb-3">
@@ -111,10 +114,10 @@ const Skills = () => {
                           initial={{ opacity: 0, y: 8 }}
                           whileInView={{ opacity: 1, y: 0 }}
                           viewport={{ once: true, amount: 0.2 }}
-                          transition={{ duration: 0.3, delay: sIdx * 0.04 }}
+                          transition={{ duration: 0.25, delay: sIdx * 0.03 }}
                           whileHover={{ y: -2, scale: 1.04 }}
                           whileTap={{ scale: 0.96 }}
-                          className="group inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white/[0.03] border border-white/10 hover:border-white/35 hover:bg-white/[0.08] hover:shadow-[0_0_20px_rgba(255,255,255,0.08)] transition-all"
+                          className="group inline-flex items-center gap-2 px-3 py-1.5 sm:px-3.5 sm:py-2 rounded-xl bg-white/[0.03] border border-white/10 hover:border-white/35 hover:bg-white/[0.08] hover:shadow-[0_0_20px_rgba(255,255,255,0.08)] transition-all"
                         >
                           <Icon className="w-4 h-4 text-zinc-300 group-hover:text-white group-hover:rotate-6 transition-all duration-300" />
                           <span className="font-mono text-xs text-zinc-200 group-hover:text-white">

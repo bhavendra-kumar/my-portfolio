@@ -56,22 +56,44 @@
     rgba(16, 16, 19, 0.9) 76%,
     #050505 100%
   );
-  animation: studio-breathe 9s ease-in-out infinite alternate;
+  animation: studio-breathe 4.2s ease-in-out infinite alternate;
+}
+
+.hero-light-pulse {
+  background: radial-gradient(
+    circle at 50% 42%,
+    rgba(255, 255, 255, 0.3) 0%,
+    rgba(212, 212, 216, 0.14) 34%,
+    transparent 65%
+  );
+  animation: light-pulse 3.5s ease-in-out infinite alternate;
 }
 
 @keyframes studio-breathe {
   0% {
     transform: scale(1) translate3d(0, 0, 0);
-    filter: brightness(0.98);
+    filter: brightness(0.96);
   }
   100% {
-    transform: scale(1.045) translate3d(0, -1%, 0);
-    filter: brightness(1.05);
+    transform: scale(1.04) translate3d(0, -1%, 0);
+    filter: brightness(1.06);
+  }
+}
+
+@keyframes light-pulse {
+  0% {
+    opacity: 0.55;
+    transform: scale(0.96);
+  }
+  100% {
+    opacity: 0.95;
+    transform: scale(1.06);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .hero-studio-backdrop {
+  .hero-studio-backdrop,
+  .hero-light-pulse {
     animation: none;
   }
 }
@@ -97,7 +119,7 @@
 }
 
 .animate-marquee-left {
-  animation: marquee-left 34s linear infinite;
+  animation: marquee-left 22s linear infinite;
 }
 
 .marquee-track:hover .animate-marquee-left {

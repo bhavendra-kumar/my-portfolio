@@ -25,19 +25,23 @@ const Contact = () => {
     if (prefersReduced) return undefined;
 
     const ctx = gsap.context(() => {
-      gsap.from('.contact-reveal', {
-        y: 26,
-        opacity: 0,
-        duration: 0.75,
-        stagger: 0.11,
-        ease: 'power3.out',
-        clearProps: 'transform,opacity',
-        scrollTrigger: {
-          trigger: sectionRef.current,
-          start: 'top 78%',
-          once: true,
-        },
-      });
+      gsap.fromTo(
+        '.contact-reveal',
+        { y: 20, opacity: 0 },
+        {
+          y: 0,
+          opacity: 1,
+          duration: 0.45,
+          stagger: 0.06,
+          ease: 'power3.out',
+          clearProps: 'transform,opacity',
+          scrollTrigger: {
+            trigger: sectionRef.current,
+            start: 'top 90%',
+            once: true,
+          },
+        }
+      );
     }, sectionRef);
 
     return () => ctx.revert();
@@ -143,7 +147,7 @@ const Contact = () => {
     <section
       ref={sectionRef}
       id="contact"
-      className="py-24 sm:py-32 px-5 sm:px-8 lg:px-12 bg-[#050505] border-t border-white/[0.06]"
+      className="py-14 sm:py-16 lg:py-20 px-5 sm:px-8 lg:px-12 bg-[#050505] border-t border-white/[0.06]"
     >
       <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
         {/* Left: Closing Statement, Terminal Card, Magnetic Contact CTAs & Animated Socials */}
@@ -151,26 +155,29 @@ const Contact = () => {
           <div className="contact-reveal space-y-4">
             <span className="inline-flex items-center gap-2 font-mono text-[11px] tracking-[0.22em] text-zinc-300 uppercase">
               <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-              // LIVE SYSTEM NODE
+              // THANKS FOR VISITING
             </span>
             <h2 className="font-display text-3xl sm:text-5xl font-bold text-white leading-[1.08] tracking-tight">
-              Let&apos;s Build Something Meaningful.
+              {profile.closingTitle}.
             </h2>
-            <p className="text-sm sm:text-base text-zinc-400 leading-relaxed">
-              Open to collaborating on full-stack products, software engineering opportunities, and thoughtful web experiences.
+            <p className="text-sm sm:text-base text-zinc-300 leading-relaxed">
+              {profile.closingMessage}
+            </p>
+            <p className="font-mono text-xs text-zinc-500">
+              {profile.closingTagline}
             </p>
           </div>
 
           <SpotlightTiltCard
             enableTilt={false}
-            className="contact-reveal rounded-3xl bg-[#0c0c0e] border border-white/10 hover:border-white/25 p-6 font-mono text-xs transition-colors"
+            className="contact-reveal rounded-3xl bg-[#0c0c0e] border border-white/10 hover:border-white/25 p-5 sm:p-6 font-mono text-xs transition-colors"
           >
             <div className="relative z-[2] space-y-2.5">
               <p className="text-zinc-500 mb-3">// bhavendra.profile</p>
               <p className="text-zinc-300">
                 <span className="text-zinc-500">NAME:</span> &quot;{profile.legalName}&quot;
               </p>
-              <p className="text-zinc-300">
+              <p className="text-zinc-300 break-all sm:break-normal">
                 <span className="text-zinc-500">EMAIL:</span> &quot;{profile.email}&quot;
               </p>
               <p className="text-zinc-300">
@@ -243,7 +250,7 @@ const Contact = () => {
         >
           <form
             onSubmit={handleSubmit}
-            className="relative z-[2] p-6 sm:p-10 space-y-5"
+            className="relative z-[2] p-5 sm:p-10 space-y-5"
           >
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div className="group">
@@ -340,13 +347,13 @@ const Contact = () => {
                 <span>Send via configured form endpoint or email draft.</span>
               </label>
 
-              <Magnetic strength={0.22}>
+              <Magnetic strength={0.22} className="w-full sm:w-auto">
                 <motion.button
                   type="submit"
                   whileHover={{ scale: 1.03 }}
                   whileTap={{ scale: 0.96 }}
                   disabled={status.type === 'sending'}
-                  className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-white text-black text-xs font-semibold tracking-wide hover:bg-zinc-200 disabled:opacity-60 transition-colors cursor-pointer shrink-0 shadow-[0_0_24px_rgba(255,255,255,0.14)]"
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-white text-black text-xs font-semibold tracking-wide hover:bg-zinc-200 disabled:opacity-60 transition-colors cursor-pointer shrink-0 shadow-[0_0_24px_rgba(255,255,255,0.14)]"
                 >
                   <Send className="w-3.5 h-3.5" />
                   {status.type === 'sending' ? 'Sending...' : 'Send Message'}

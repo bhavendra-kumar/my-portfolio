@@ -1,6 +1,12 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
-import { ArrowLeft, ArrowRight, ArrowUpRight, CheckCircle2, Code2 } from 'lucide-react';
+import {
+  ArrowUpRight,
+  CheckCircle2,
+  ChevronLeft,
+  ChevronRight,
+  Code2,
+} from 'lucide-react';
 import SpotlightTiltCard from './SpotlightTiltCard';
 import Magnetic from './Magnetic';
 import { gsap } from '../utils/animations';
@@ -9,37 +15,162 @@ import { projects } from '../constants/data';
 const Projects = () => {
   const sectionRef = useRef(null);
   const trackRef = useRef(null);
-  const dragState = useRef({ active: false, startX: 0, scrollLeft: 0, moved: false });
-  const [scrollState, setScrollState] = useState({
-    progress: 0,
-    canLeft: false,
-    canRight: true,
-    activeIndex: 0,
+  const cardRefs = useRef([]);
+  const dragStateRef = useRef({
+    active: false,
+    startX: 0,
+    startScrollLeft: 0,
+    moved: false,
   });
 
-  const updateScrollState = useCallback(() => {
-    const el = trackRef.current;
-    if (!el) return;
-    const maxScroll = Math.max(0, el.scrollWidth - el.clientWidth);
-    const current = el.scrollLeft;
-    const ratio = maxScroll > 0 ? current / maxScroll : 0;
-    const activeIndex = Math.min(
-      projects.length - 1,
-      Math.round(ratio * (projects.length - 1))
-    );
-    setScrollState({
-      progress: ratio,
-      canLeft: current > 6,
-      canRight: current < maxScroll - 6,
-      activeIndex,
+  const [activeIndex, setActiveIndex] = useState(0);
+  const [scrollProgress, setScrollProgress] = useState(0);
+  const [canScrollPrev, setCanScrollPrev] = useState(false);
+  const [canScrollNext, setCanScrollNext] = useState(projects.length > 1);
+  const [isDragging, setIsDragging] = useState(false);
+  const pinnedTargetRef = useRef(null);
+
+  const syncScrollState = useCallback(() => {
+    const track = trackRef.current;
+    if (!track) return;
+
+    const maxScroll = Math.max(0, track.scrollWidth - track.clientWidth);
+    const currentLeft = track.scrollLeft;
+    const progress = maxScroll > 0 ? Math.min(1, Math.max(0, currentLeft / maxScroll)) : 0;
+
+    setScrollProgress(progress);
+    setCanScrollPrev(currentLeft > 8);
+    setCanScrollNext(currentLeft < maxScroll - 8);
+
+    // If the user explicitly selected a trailing project whose offset clamps to maxScroll, keep its pill active while at the end
+    if (
+      pinnedTargetRef.current !== null &&
+      maxScroll > 0 &&
+      currentLeft >= maxScroll - 8
+    ) {
+      setActiveIndex(pinnedTargetRef.current);
+      return;
+    }
+    if (currentLeft < maxScroll - 8) {
+      pinnedTargetRef.current = null;
+    }
+
+    // Determine closest card aligned to the left edge of the track
+    let closestIdx = 0;
+    let minDistance = Infinity;
+    cardRefs.current.forEach((cardEl, idx) => {
+      if (!cardEl) return;
+      const dist = Math.abs(cardEl.offsetLeft - currentLeft);
+      if (dist < minDistance) {
+        minDistance = dist;
+        closestIdx = idx;
+      }
     });
+    setActiveIndex(closestIdx);
   }, []);
 
   useEffect(() => {
-    updateScrollState();
-    window.addEventListener('resize', updateScrollState);
-    return () => window.removeEventListener('resize', updateScrollState);
-  }, [updateScrollState]);
+    syncScrollState();
+    window.addEventListener('resize', syncScrollState);
+    return () => window.removeEventListener('resize', syncScrollState);
+  }, [syncScrollState]);
+
+  const scrollToProject = useCallback((index) => {
+    const track = trackRef.current;
+    const clampedIndex = Math.max(0, Math.min(projects.length - 1, index));
+    const targetCard = cardRefs.current[clampedIndex];
+    if (!track || !targetCard) return;
+
+    const maxScroll = Math.max(0, track.scrollWidth - track.clientWidth);
+    pinnedTargetRef.current =
+      targetCard.offsetLeft >= maxScroll - 8 ? clampedIndex : null;
+    if (pinnedTargetRef.current !== null) {
+      setActiveIndex(clampedIndex);
+    }
+
+    const prefersReduced = window.matchMedia(
+      '(prefers-reduced-motion: reduce)'
+    ).matches;
+
+    track.scrollTo({
+      left: targetCard.offsetLeft,
+      behavior: prefersReduced ? 'auto' : 'smooth',
+    });
+  }, []);
+
+  const handleStep = (direction) => {
+    const track = trackRef.current;
+    if (!track) return;
+
+    pinnedTargetRef.current = null;
+    const first = cardRefs.current[0];
+    const second = cardRefs.current[1];
+    const stepSize =
+      first && second
+        ? second.offsetLeft - first.offsetLeft
+        : track.clientWidth * 0.85;
+
+    const prefersReduced = window.matchMedia(
+      '(prefers-reduced-motion: reduce)'
+    ).matches;
+
+    track.scrollBy({
+      left: direction * stepSize,
+      behavior: prefersReduced ? 'auto' : 'smooth',
+    });
+  };
+
+  const handleMouseDown = (e) => {
+    if (e.button !== 0) return;
+    if (e.target.closest('a, button')) return;
+    const track = trackRef.current;
+    if (!track) return;
+
+    pinnedTargetRef.current = null;
+    dragStateRef.current = {
+      active: true,
+      startX: e.pageX,
+      startScrollLeft: track.scrollLeft,
+      moved: false,
+    };
+    setIsDragging(true);
+  };
+
+  const handleMouseMove = (e) => {
+    if (!dragStateRef.current.active) return;
+    const track = trackRef.current;
+    if (!track) return;
+
+    const deltaX = e.pageX - dragStateRef.current.startX;
+    if (Math.abs(deltaX) > 4) {
+      dragStateRef.current.moved = true;
+    }
+    track.scrollLeft = dragStateRef.current.startScrollLeft - deltaX;
+  };
+
+  const endDrag = () => {
+    if (!dragStateRef.current.active) return;
+    dragStateRef.current.active = false;
+    setIsDragging(false);
+  };
+
+  const handleTrackClickCapture = (e) => {
+    if (dragStateRef.current.moved) {
+      e.preventDefault();
+      e.stopPropagation();
+      dragStateRef.current.moved = false;
+    }
+  };
+
+  const handleKeyDown = (e) => {
+    if (e.key === 'ArrowRight') {
+      e.preventDefault();
+      handleStep(1);
+    } else if (e.key === 'ArrowLeft') {
+      e.preventDefault();
+      handleStep(-1);
+    }
+  };
 
   useEffect(() => {
     const prefersReduced = window.matchMedia(
@@ -48,33 +179,41 @@ const Projects = () => {
     if (prefersReduced) return undefined;
 
     const ctx = gsap.context(() => {
-      gsap.from('.project-heading-reveal', {
-        y: 22,
-        opacity: 0,
-        duration: 0.7,
-        stagger: 0.08,
-        ease: 'power3.out',
-        clearProps: 'transform,opacity',
-        scrollTrigger: {
-          trigger: sectionRef.current,
-          start: 'top 82%',
-          once: true,
-        },
-      });
+      gsap.fromTo(
+        '.project-heading-reveal',
+        { y: 18, opacity: 0 },
+        {
+          y: 0,
+          opacity: 1,
+          duration: 0.42,
+          stagger: 0.05,
+          ease: 'power3.out',
+          clearProps: 'transform,opacity',
+          scrollTrigger: {
+            trigger: sectionRef.current,
+            start: 'top 90%',
+            once: true,
+          },
+        }
+      );
 
-      gsap.from('.project-card-item', {
-        y: 26,
-        opacity: 0,
-        duration: 0.7,
-        stagger: 0.08,
-        ease: 'power3.out',
-        clearProps: 'transform,opacity',
-        scrollTrigger: {
-          trigger: sectionRef.current,
-          start: 'top 78%',
-          once: true,
-        },
-      });
+      gsap.fromTo(
+        '.project-card-item',
+        { y: 20, opacity: 0 },
+        {
+          y: 0,
+          opacity: 1,
+          duration: 0.46,
+          stagger: 0.08,
+          ease: 'power3.out',
+          clearProps: 'transform,opacity',
+          scrollTrigger: {
+            trigger: sectionRef.current,
+            start: 'top 88%',
+            once: true,
+          },
+        }
+      );
 
       gsap.fromTo(
         '.project-preview-reveal',
@@ -82,13 +221,13 @@ const Projects = () => {
         {
           clipPath: 'inset(0% 0% 0% 0%)',
           scale: 1,
-          duration: 0.8,
-          stagger: 0.09,
+          duration: 0.52,
+          stagger: 0.08,
           ease: 'power3.out',
           clearProps: 'clipPath,transform',
           scrollTrigger: {
             trigger: sectionRef.current,
-            start: 'top 76%',
+            start: 'top 88%',
             once: true,
           },
         }
@@ -98,61 +237,14 @@ const Projects = () => {
     return () => ctx.revert();
   }, []);
 
-  const scrollByCards = (direction) => {
-    const el = trackRef.current;
-    if (!el) return;
-    const step = Math.min(430, el.clientWidth * 0.85);
-    el.scrollBy({ left: direction * step, behavior: 'smooth' });
-  };
-
-  const scrollToProjectIndex = (idx) => {
-    const el = trackRef.current;
-    if (!el) return;
-    const cards = el.querySelectorAll('.project-card-item');
-    const targetCard = cards[idx];
-    if (!targetCard) return;
-    el.scrollTo({
-      left: targetCard.offsetLeft - el.offsetLeft,
-      behavior: 'smooth',
-    });
-  };
-
-  const handleMouseDown = (e) => {
-    if (e.target.closest('a, button')) return;
-    const el = trackRef.current;
-    if (!el) return;
-    dragState.current = {
-      active: true,
-      startX: e.pageX - el.offsetLeft,
-      scrollLeft: el.scrollLeft,
-      moved: false,
-    };
-  };
-
-  const handleMouseMove = (e) => {
-    const el = trackRef.current;
-    if (!dragState.current.active || !el) return;
-    const x = e.pageX - el.offsetLeft;
-    const delta = x - dragState.current.startX;
-    if (Math.abs(delta) > 5) {
-      dragState.current.moved = true;
-    }
-    el.scrollLeft = dragState.current.scrollLeft - delta * 1.15;
-  };
-
-  const handleMouseUpOrLeave = () => {
-    dragState.current.active = false;
-  };
-
   return (
     <section
       ref={sectionRef}
       id="projects"
-      className="py-20 sm:py-24 px-5 sm:px-8 lg:px-12 bg-[#050505] border-t border-white/[0.06] overflow-hidden"
+      className="py-14 sm:py-16 lg:py-20 px-5 sm:px-8 lg:px-12 bg-[#050505] border-t border-white/[0.06] overflow-hidden"
     >
       <div className="max-w-7xl mx-auto">
-        {/* Header + Controls */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-5 mb-10">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 sm:gap-5 mb-7 sm:mb-8">
           <div>
             <p className="project-heading-reveal font-mono text-xs tracking-[0.25em] text-zinc-500 uppercase mb-2.5">
               // ARCHIVE // 03
@@ -162,193 +254,224 @@ const Projects = () => {
             </h2>
           </div>
 
-          <div className="project-heading-reveal flex items-center justify-between md:justify-end gap-4">
-            <span className="font-mono text-[11px] tracking-[0.18em] text-zinc-400 uppercase">
-              Swipe or Drag &rarr;
+          <p className="project-heading-reveal text-sm text-zinc-400 max-w-md leading-relaxed">
+            Full-stack and AI-powered applications built around real user problems, clean backend architecture, and practical usability.
+          </p>
+        </div>
+
+        {/* Carousel Navigation & Quick Index Pills */}
+        <div className="project-heading-reveal flex flex-wrap items-center justify-between gap-3 sm:gap-4 mb-5 sm:mb-6">
+          <div className="flex flex-wrap items-center gap-1.5 sm:gap-2" role="tablist" aria-label="Jump to project">
+            {projects.map((proj, idx) => {
+              const isActive = idx === activeIndex;
+              return (
+                <button
+                  key={proj.number}
+                  type="button"
+                  onClick={() => scrollToProject(idx)}
+                  aria-label={`View project ${proj.number}: ${proj.name}`}
+                  aria-pressed={isActive}
+                  className={`font-mono text-[11px] px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-full border transition-all cursor-pointer ${
+                    isActive
+                      ? 'bg-white text-black border-white font-semibold'
+                      : 'bg-white/[0.04] text-zinc-400 border-white/10 hover:border-white/30 hover:text-white'
+                  }`}
+                >
+                  {proj.number}
+                </button>
+              );
+            })}
+          </div>
+
+          <div className="flex items-center gap-2 sm:gap-2.5">
+            <span className="hidden sm:inline font-mono text-[10px] tracking-[0.18em] text-zinc-500 uppercase mr-2">
+              {String(activeIndex + 1).padStart(2, '0')} / {String(projects.length).padStart(2, '0')}
             </span>
 
-            <div className="flex items-center gap-2">
-              <Magnetic strength={0.22}>
-                <button
-                  type="button"
-                  aria-label="Scroll projects left"
-                  disabled={!scrollState.canLeft}
-                  onClick={() => scrollByCards(-1)}
-                  className="p-2.5 rounded-full border border-white/15 bg-white/[0.04] text-white hover:bg-white/15 disabled:opacity-30 disabled:cursor-not-allowed transition-all cursor-pointer"
-                >
-                  <ArrowLeft className="w-4 h-4" />
-                </button>
-              </Magnetic>
-              <Magnetic strength={0.22}>
-                <button
-                  type="button"
-                  aria-label="Scroll projects right"
-                  disabled={!scrollState.canRight}
-                  onClick={() => scrollByCards(1)}
-                  className="p-2.5 rounded-full border border-white/15 bg-white/[0.04] text-white hover:bg-white/15 disabled:opacity-30 disabled:cursor-not-allowed transition-all cursor-pointer"
-                >
-                  <ArrowRight className="w-4 h-4" />
-                </button>
-              </Magnetic>
-            </div>
+            <Magnetic strength={0.2}>
+              <button
+                type="button"
+                onClick={() => handleStep(-1)}
+                disabled={!canScrollPrev}
+                aria-label="Previous project"
+                className="w-9 h-9 sm:w-10 sm:h-10 rounded-full border border-white/15 bg-white/[0.04] flex items-center justify-center text-white hover:bg-white/15 hover:border-white/35 disabled:opacity-30 disabled:pointer-events-none transition-all cursor-pointer"
+              >
+                <ChevronLeft className="w-4 h-4" />
+              </button>
+            </Magnetic>
+
+            <Magnetic strength={0.2}>
+              <button
+                type="button"
+                onClick={() => handleStep(1)}
+                disabled={!canScrollNext}
+                aria-label="Next project"
+                className="w-9 h-9 sm:w-10 sm:h-10 rounded-full border border-white/15 bg-white/[0.04] flex items-center justify-center text-white hover:bg-white/15 hover:border-white/35 disabled:opacity-30 disabled:pointer-events-none transition-all cursor-pointer"
+              >
+                <ChevronRight className="w-4 h-4" />
+              </button>
+            </Magnetic>
           </div>
         </div>
 
-        {/* Horizontal Carousel Track with 3D Tilt Cards & Larger Previews */}
+        {/* Horizontal Scroll Track — Same Card Shape & Size */}
         <div
           ref={trackRef}
-          onScroll={updateScrollState}
+          role="region"
+          aria-label="Featured projects horizontal showcase"
+          tabIndex={0}
+          onScroll={syncScrollState}
           onMouseDown={handleMouseDown}
           onMouseMove={handleMouseMove}
-          onMouseUp={handleMouseUpOrLeave}
-          onMouseLeave={handleMouseUpOrLeave}
-          className="no-scrollbar flex gap-5 overflow-x-auto snap-x snap-mandatory py-2 pb-5 select-none cursor-grab active:cursor-grabbing"
+          onMouseUp={endDrag}
+          onMouseLeave={endDrag}
+          onClickCapture={handleTrackClickCapture}
+          onKeyDown={handleKeyDown}
+          className={`relative flex items-stretch gap-6 overflow-x-auto no-scrollbar pb-2 focus:outline-none ${
+            isDragging
+              ? 'cursor-grabbing select-none'
+              : 'cursor-grab snap-x snap-mandatory scroll-smooth'
+          }`}
         >
-          {projects.map((proj) => (
-            <SpotlightTiltCard
+          {projects.map((proj, idx) => (
+            <div
               key={proj.number}
-              tiltMax={4}
-              spotlightColor="rgba(255, 255, 255, 0.085)"
-              className="project-card-item group shrink-0 w-[86vw] sm:w-[360px] lg:w-[400px] snap-start rounded-3xl bg-[#0c0c0e] border border-white/10 hover:border-white/30 transition-colors overflow-hidden flex flex-col justify-between"
+              ref={(el) => {
+                cardRefs.current[idx] = el;
+              }}
+              className="w-[88%] sm:w-[540px] lg:w-[calc(50%-12px)] shrink-0 snap-start flex"
             >
-              <div className="relative z-[2]">
-                {/* Top Meta Header */}
-                <div className="px-5 py-3.5 flex items-center justify-between gap-2 border-b border-white/[0.06]">
-                  <span className="font-mono text-[10px] tracking-[0.18em] text-zinc-400">
-                    // PROJECT {proj.number}
-                  </span>
-                  <span className="font-mono text-[9px] tracking-[0.14em] px-2.5 py-0.5 rounded-full bg-white/[0.05] border border-white/10 text-zinc-300 uppercase truncate max-w-[175px]">
-                    {proj.type}
-                  </span>
-                </div>
-
-                {/* Larger Framed Artwork with Clip Reveal + Smooth Hover Zoom */}
-                <div className="project-preview-reveal relative h-40 sm:h-44 bg-[#08080a] p-4 flex items-center justify-center border-b border-white/[0.06] overflow-hidden">
-                  <div className="pointer-events-none absolute inset-0 bg-radial from-white/[0.04] via-transparent to-transparent" />
-                  <img
-                    src={proj.image}
-                    alt={`${proj.name} visual preview`}
-                    loading="lazy"
-                    draggable={false}
-                    className="relative z-[1] max-h-full max-w-full w-auto object-contain rounded-xl group-hover:scale-105 transition-transform duration-700 ease-out"
-                  />
-                </div>
-
-                {/* Core Hierarchy */}
-                <div className="p-5 space-y-3">
-                  <div>
-                    <h3 className="font-display text-xl font-bold text-white tracking-tight mb-1">
-                      {proj.name}
-                    </h3>
-                    <p className="text-xs text-zinc-300 leading-relaxed line-clamp-2">
-                      {proj.shortDesc}
-                    </p>
+              <SpotlightTiltCard
+                tiltMax={3.5}
+                spotlightColor="rgba(255, 255, 255, 0.085)"
+                className="project-card-item w-full group rounded-3xl bg-[#0c0c0e] border border-white/10 hover:border-white/30 transition-colors overflow-hidden flex flex-col justify-between"
+              >
+                <div className="relative z-[2]">
+                  {/* Top Meta Header */}
+                  <div className="px-4 sm:px-6 py-3.5 sm:py-4 flex items-center justify-between gap-2 border-b border-white/[0.06]">
+                    <span className="font-mono text-[10px] tracking-[0.16em] sm:tracking-[0.18em] text-zinc-400 shrink-0">
+                      // PROJECT {proj.number}
+                    </span>
+                    <span className="font-mono text-[9px] sm:text-[10px] tracking-[0.1em] sm:tracking-[0.14em] px-2.5 sm:px-3 py-1 rounded-full bg-white/[0.05] border border-white/10 text-zinc-300 uppercase truncate">
+                      {proj.type}
+                    </span>
                   </div>
 
-                  <div className="border-l-2 border-white/20 pl-3 py-0.5">
-                    <p className="font-mono text-[9px] tracking-[0.18em] text-zinc-500 uppercase mb-0.5">
-                      Problem Solved
-                    </p>
-                    <p className="text-[11px] text-zinc-400 leading-relaxed line-clamp-2">
-                      {proj.problemSolved}
-                    </p>
+                  {/* Preview Banner */}
+                  <div className="project-preview-reveal relative h-36 sm:h-44 bg-[#08080a] p-4 sm:p-5 flex items-center justify-center border-b border-white/[0.06] overflow-hidden">
+                    <img
+                      src={proj.image}
+                      alt={`${proj.name} visual preview`}
+                      loading="lazy"
+                      draggable={false}
+                      className="max-h-full max-w-full w-auto object-contain rounded-xl group-hover:scale-105 transition-transform duration-700 ease-out"
+                    />
                   </div>
 
-                  <div>
-                    <p className="font-mono text-[9px] tracking-[0.18em] text-zinc-500 uppercase mb-1.5">
-                      Key Features
-                    </p>
-                    <ul className="space-y-1">
-                      {proj.features.map((feat) => (
-                        <li
-                          key={feat}
-                          className="flex items-start gap-1.5 text-[11px] text-zinc-300 leading-snug"
-                        >
-                          <CheckCircle2 className="w-3.5 h-3.5 text-zinc-400 mt-0.5 shrink-0" />
-                          <span>{feat}</span>
-                        </li>
-                      ))}
-                    </ul>
+                  {/* Core Details */}
+                  <div className="p-4 sm:p-6 space-y-3.5 sm:space-y-4">
+                    <div>
+                      <h3 className="font-display text-xl sm:text-2xl font-bold text-white tracking-tight mb-1.5">
+                        {proj.name}
+                      </h3>
+                      <p className="text-xs sm:text-sm text-zinc-300 leading-relaxed">
+                        {proj.shortDesc}
+                      </p>
+                    </div>
+
+                    {/* Architecture / Engineering Focus */}
+                    <div className="border-l-2 border-white/25 pl-3.5 py-0.5">
+                      <p className="font-mono text-[10px] tracking-[0.18em] text-zinc-400 uppercase mb-1">
+                        {proj.focusLabel}
+                      </p>
+                      <p className="text-xs text-zinc-300/90 leading-relaxed">
+                        {proj.focusDetail}
+                      </p>
+                    </div>
+
+                    {/* Key Features */}
+                    <div>
+                      <p className="font-mono text-[10px] tracking-[0.18em] text-zinc-500 uppercase mb-2">
+                        Key Features
+                      </p>
+                      <ul className="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
+                        {proj.features.map((feat) => (
+                          <li
+                            key={feat}
+                            className="flex items-start gap-1.5 text-xs text-zinc-300 leading-snug"
+                          >
+                            <CheckCircle2 className="w-3.5 h-3.5 text-zinc-400 mt-0.5 shrink-0" />
+                            <span>{feat}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
                   </div>
                 </div>
-              </div>
 
-              {/* Animated Tech Tags + Action Footer */}
-              <div className="relative z-[2] px-5 pb-5 pt-3 border-t border-white/[0.06] space-y-3.5">
-                <div className="flex flex-wrap gap-1.5">
-                  {proj.stack.map((tech, tIdx) => (
-                    <motion.span
-                      key={tech}
-                      initial={{ opacity: 0, y: 6 }}
-                      whileInView={{ opacity: 1, y: 0 }}
-                      viewport={{ once: true, amount: 0.2 }}
-                      transition={{ duration: 0.25, delay: tIdx * 0.04 }}
-                      whileHover={{ y: -1, borderColor: 'rgba(255,255,255,0.35)' }}
-                      className="font-mono text-[9px] px-2 py-0.5 rounded-full bg-white/[0.04] border border-white/10 text-zinc-300 transition-colors"
-                    >
-                      {tech}
-                    </motion.span>
-                  ))}
+                {/* Stack + Repository Footer */}
+                <div className="relative z-[2] px-4 sm:px-6 pb-5 sm:pb-6 pt-3.5 sm:pt-4 border-t border-white/[0.06] space-y-3.5 sm:space-y-4">
+                  <div className="flex flex-wrap gap-1.5">
+                    {proj.stack.map((tech) => (
+                      <motion.span
+                        key={tech}
+                        whileHover={{ y: -1, borderColor: 'rgba(255,255,255,0.35)' }}
+                        className="font-mono text-[10px] px-2.5 py-0.5 rounded-full bg-white/[0.04] border border-white/10 text-zinc-300 transition-colors"
+                      >
+                        {tech}
+                      </motion.span>
+                    ))}
+                  </div>
+
+                  <div className="flex flex-wrap items-center gap-2.5 sm:gap-3 pt-1">
+                    <Magnetic strength={0.2}>
+                      <motion.a
+                        whileHover={{ scale: 1.03 }}
+                        whileTap={{ scale: 0.96 }}
+                        href={proj.githubUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-white text-black font-mono text-xs font-semibold hover:bg-zinc-200 transition-colors group/btn"
+                      >
+                        <Code2 className="w-3.5 h-3.5" />
+                        Repository
+                        <ArrowUpRight className="w-3.5 h-3.5 group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5 transition-transform" />
+                      </motion.a>
+                    </Magnetic>
+
+                    {proj.liveUrl && (
+                      <motion.a
+                        whileHover={{ scale: 1.03 }}
+                        whileTap={{ scale: 0.96 }}
+                        href={proj.liveUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-full bg-white/[0.05] border border-white/15 font-mono text-xs text-zinc-200 hover:bg-white/15 hover:text-white transition-colors"
+                      >
+                        Live Demo
+                        <ArrowUpRight className="w-3.5 h-3.5" />
+                      </motion.a>
+                    )}
+                  </div>
                 </div>
-
-                <div className="flex items-center justify-between gap-2.5 pt-1">
-                  <motion.a
-                    whileHover={{ scale: 1.03 }}
-                    whileTap={{ scale: 0.96 }}
-                    href={proj.githubUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-full bg-white/[0.05] border border-white/15 font-mono text-[11px] text-zinc-200 hover:bg-white/15 hover:text-white transition-colors"
-                  >
-                    <Code2 className="w-3.5 h-3.5" />
-                    GitHub
-                  </motion.a>
-
-                  {proj.liveUrl && (
-                    <motion.a
-                      whileHover={{ scale: 1.02 }}
-                      whileTap={{ scale: 0.97 }}
-                      href={proj.liveUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="flex-1 inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-full bg-white text-black font-mono text-[11px] font-semibold hover:bg-zinc-200 transition-colors group/btn"
-                    >
-                      Live Demo
-                      <ArrowUpRight className="w-3.5 h-3.5 group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5 transition-transform" />
-                    </motion.a>
-                  )}
-                </div>
-              </div>
-            </SpotlightTiltCard>
+              </SpotlightTiltCard>
+            </div>
           ))}
         </div>
 
-        {/* Horizontal Progress Bar & Quick Project Jump Index */}
-        <div className="mt-4 flex flex-wrap items-center justify-between gap-4">
-          <div className="flex-1 min-w-[180px] h-[2px] bg-white/10 rounded-full overflow-hidden">
+        {/* Scroll Progress Bar */}
+        <div className="mt-5 flex items-center gap-4">
+          <div className="flex-1 h-[2px] bg-white/10 rounded-full overflow-hidden">
             <div
-              className="h-full bg-white rounded-full transition-all duration-200"
-              style={{ width: `${Math.max(18, scrollState.progress * 100)}%` }}
+              className="h-full bg-white/75 rounded-full transition-[width] duration-200 ease-out"
+              style={{
+                width: `${Math.max(18, Math.round(scrollProgress * 100))}%`,
+              }}
             />
           </div>
-
-          <div className="flex items-center gap-1.5">
-            {projects.map((proj, idx) => (
-              <button
-                key={proj.number}
-                type="button"
-                aria-label={`Jump to project ${proj.name}`}
-                onClick={() => scrollToProjectIndex(idx)}
-                className={`font-mono text-[10px] px-2 py-0.5 rounded-full border transition-colors cursor-pointer ${
-                  scrollState.activeIndex === idx
-                    ? 'bg-white text-black border-white font-semibold'
-                    : 'bg-white/[0.03] text-zinc-400 border-white/10 hover:text-white'
-                }`}
-              >
-                {proj.number}
-              </button>
-            ))}
-          </div>
+          <span className="font-mono text-[10px] tracking-[0.18em] text-zinc-500 uppercase whitespace-nowrap">
+            Drag or scroll →
+          </span>
         </div>
       </div>
     </section>

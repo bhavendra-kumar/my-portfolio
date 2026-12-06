@@ -16,19 +16,23 @@ const Education = () => {
     if (prefersReduced) return undefined;
 
     const ctx = gsap.context(() => {
-      gsap.from('.education-reveal', {
-        y: 26,
-        opacity: 0,
-        duration: 0.72,
-        stagger: 0.1,
-        ease: 'power3.out',
-        clearProps: 'transform,opacity',
-        scrollTrigger: {
-          trigger: sectionRef.current,
-          start: 'top 78%',
-          once: true,
-        },
-      });
+      gsap.fromTo(
+        '.education-reveal',
+        { y: 20, opacity: 0 },
+        {
+          y: 0,
+          opacity: 1,
+          duration: 0.44,
+          stagger: 0.06,
+          ease: 'power3.out',
+          clearProps: 'transform,opacity',
+          scrollTrigger: {
+            trigger: sectionRef.current,
+            start: 'top 90%',
+            once: true,
+          },
+        }
+      );
     }, sectionRef);
 
     return () => ctx.revert();
@@ -47,10 +51,10 @@ const Education = () => {
     <section
       ref={sectionRef}
       id="education"
-      className="py-24 sm:py-32 px-5 sm:px-8 lg:px-12 bg-[#050505] border-t border-white/[0.06]"
+      className="py-14 sm:py-16 lg:py-20 px-5 sm:px-8 lg:px-12 bg-[#050505] border-t border-white/[0.06]"
     >
       <div className="max-w-7xl mx-auto">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 sm:gap-6 mb-10 sm:mb-14">
           <div>
             <p className="font-mono text-xs tracking-[0.25em] text-zinc-500 uppercase mb-3">
               // 05. EDUCATION
@@ -70,7 +74,7 @@ const Education = () => {
             <SpotlightTiltCard
               key={edu.degree}
               tiltMax={2.5}
-              className="education-reveal rounded-3xl bg-[#0c0c0e] border border-white/10 hover:border-white/25 p-6 sm:p-8 lg:p-10 transition-colors"
+              className="education-reveal rounded-3xl bg-[#0c0c0e] border border-white/10 hover:border-white/25 p-5 sm:p-8 lg:p-10 transition-colors"
             >
               <div className="relative z-[2]">
                 <div className="flex flex-wrap items-center justify-between gap-3 mb-5">
@@ -132,7 +136,7 @@ const Education = () => {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {certificates.map((cert) => (
               <SpotlightTiltCard
                 key={cert.title}
@@ -180,9 +184,9 @@ const Education = () => {
                     </p>
                   </div>
 
-                  <div className="pt-3 border-t border-white/[0.06] flex items-center justify-between font-mono text-[10px] text-zinc-500">
-                    <span>{cert.credentialId}</span>
-                    <Award className="w-3.5 h-3.5 text-zinc-400 group-hover:text-white transition-colors" />
+                  <div className="pt-3 border-t border-white/[0.06] flex items-center justify-between gap-2 font-mono text-[10px] text-zinc-500">
+                    <span className="truncate">{cert.credentialId}</span>
+                    <Award className="w-3.5 h-3.5 text-zinc-400 group-hover:text-white transition-colors shrink-0" />
                   </div>
                 </button>
               </SpotlightTiltCard>
@@ -211,7 +215,7 @@ const Education = () => {
               exit={{ opacity: 0, scale: 0.96, y: 8 }}
               transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
               onClick={(e) => e.stopPropagation()}
-              className="relative max-w-4xl w-full rounded-3xl bg-[#0c0c0e] border border-white/15 p-4 sm:p-6 shadow-2xl"
+              className="relative max-w-4xl w-full max-h-[90vh] overflow-y-auto rounded-3xl bg-[#0c0c0e] border border-white/15 p-4 sm:p-6 shadow-2xl"
             >
               <div className="flex items-center justify-between gap-4 mb-4">
                 <div>

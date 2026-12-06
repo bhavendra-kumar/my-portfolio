@@ -1,49 +1,68 @@
 import {
+  SiCloudinary,
   SiCplusplus,
   SiCss3,
+  SiDocker,
+  SiExpo,
   SiExpress,
-  SiGithub,
+  SiFastapi,
+  SiFirebase,
   SiGit,
+  SiGithub,
+  SiGooglegemini,
   SiHtml5,
   SiJavascript,
   SiLeetcode,
   SiMongodb,
+  SiMongoose,
+  SiMysql,
   SiNetlify,
+  SiNextdotjs,
   SiNodedotjs,
   SiPostman,
   SiPython,
   SiReact,
   SiRender,
   SiTailwindcss,
+  SiTypescript,
+  SiVercel,
 } from 'react-icons/si';
-import { FaEnvelope, FaGithub, FaInstagram, FaLinkedinIn } from 'react-icons/fa';
+import { FaEnvelope, FaGithub, FaInstagram, FaJava, FaLinkedinIn } from 'react-icons/fa';
 
 import BShop from '../assets/BshopLogo.png';
-import GoRyde from '../assets/GorydeLogo.png';
+import BhavoLogo from '../assets/BhavoLogo.png';
+import MedicareAiLogo from '../assets/MedicareAiLogo.jpg';
 import RockPaperScissor from '../assets/RockPaperScissorGame.png';
 import TickTaskLogo from '../assets/TickTaskLogo.png';
 import YouTubeLogo from '../assets/youtube_logo.png';
-import MediSense from '../assets/medisense_logo.png';
 import UiDesignCert from '../assets/UiDesign.png';
 import FullStackCert from '../assets/web_development_certificate.png';
 import MernStackCert from '../assets/MernStackCertificate.png';
+import TwoSquareCertImg from '../assets/2Square_Studio_Internship_Certificate.png';
+import TwoSquareCertPdf from '../assets/2Square_Studio_Internship_Certificate.pdf';
 
 export const profile = {
   brand: 'Bhavendra.',
   watermark: 'BHAVENDRA',
   fullName: 'Bhavendra Kumar',
   legalName: 'Bhavendra Kumar Yarramalla',
-  role: 'Developer & Problem Solver',
+  role: 'Full-Stack & Applied AI Builder',
   location: 'India · IST',
   email: 'bhavendrakumar007@gmail.com',
   status: 'Open to Opportunities',
-  heroHeadline: 'Building Digital Experiences Through Code & Creativity.',
-  heroSupport:
-    "I'm Bhavendra Kumar, a developer and problem solver passionate about building meaningful digital products and modern web experiences.",
-  aboutIntro:
-    "I'm pursuing my B.Tech in Computer Science (Software Product Engineering) at Kalasalingam University (2024–2028) through Kalvium's work-integrated program. I enjoy shaping full products end to end—translating real-world problems into clean user interfaces, dependable APIs, and scalable applications.",
-  problemSolvingApproach:
-    'Learn deeply, break problems into clear architectural modules, build working software, debug systematically, and refine every iteration.',
+  aboutHeading: "Hey, I'm Bhavendra Kumar Yarramalla",
+  aboutParagraphs: [
+    'a Computer Science student, product-building enthusiast, and professional "what if we built this?" thinker. I like finding everyday problems, poking at them until they reveal their secrets, and turning the best ideas into actual software.',
+    "Sometimes that means building a full-stack app. Sometimes it means giving an application an AI-powered brain. Either way, I want to build things people can genuinely use, not just projects that look pretty in a screenshot.",
+  ],
+  aboutQuote:
+    'I don’t want to just write code that runs. I want to build products that make someone go, "Wait… this actually makes my life easier."',
+  aboutFootnote:
+    "Currently learning, experimenting, breaking things, fixing them, and repeating the cycle. That's the fun part.",
+  closingTitle: 'Thanks for Visiting',
+  closingMessage:
+    'Thanks for stopping by! Feel free to explore my repositories and connect with me.',
+  closingTagline: 'Building, learning, and improving one project at a time.',
 };
 
 export const navLinks = [
@@ -56,128 +75,220 @@ export const navLinks = [
   { id: 'contact', label: 'Contact' },
 ];
 
+export const heroContent = {
+  eyebrowPrefix: "HI, I'M ",
+  eyebrowName: 'BHAVENDRA',
+  headingTop: 'SOFTWARE',
+  headingBottom: 'DEVELOPER.',
+  subtitle: '// AI BUILDER & PRODUCT THINKER',
+  mainDescription:
+    'I build full-stack applications and AI-powered solutions that turn practical problems into useful, intuitive digital experiences.',
+  rightLabel: '// TURNING IDEAS INTO WORKING SOFTWARE',
+  rightDescription:
+    'Building thoughtful digital experiences through engineering, problem-solving, and creativity.',
+  status: profile.status,
+  location: profile.location,
+};
+
+export const heroTitles = [
+  { id: '01', top: 'SOFTWARE', bottom: 'DEVELOPER.' },
+  { id: '02', top: 'FULL-STACK', bottom: 'DEVELOPER.' },
+  { id: '03', top: 'APPLIED AI', bottom: 'DEVELOPER.' },
+  { id: '04', top: 'PRODUCT', bottom: 'BUILDER.' },
+];
+
 export const heroChapters = [
   {
     id: '01',
-    eyebrowPrefix: "HI, I'M ",
-    eyebrowName: 'BHAVENDRA',
-    titleTop: 'CREATIVE',
-    titleBottom: 'DEVELOPER',
-    tag: '// TURNING IDEAS INTO REALITY',
-    blurb:
-      'Building digital experiences through code & creativity—fast, responsive web applications built with modern tech stacks.',
+    label: 'THE DEVELOPER',
+    heading: 'Building with purpose.',
+    description:
+      "I'm a Computer Science student passionate about software development and creating useful digital products.",
   },
   {
     id: '02',
-    eyebrowPrefix: "HI, I'M ",
-    eyebrowName: 'BHAVENDRA',
-    titleTop: 'FULL STACK',
-    titleBottom: 'ENGINEER',
-    tag: '// END-TO-END ARCHITECTURE',
-    blurb:
-      "I'm Bhavendra Kumar, a developer and problem solver building meaningful MERN products from interface to API.",
+    label: 'WHAT I BUILD',
+    heading: 'From web apps to AI.',
+    description:
+      'I develop full-stack applications, backend systems, and AI-powered workflows that address real-world needs.',
   },
   {
     id: '03',
-    eyebrowPrefix: "HI, I'M ",
-    eyebrowName: 'BHAVENDRA',
-    titleTop: 'PROBLEM',
-    titleBottom: 'SOLVER',
-    tag: '// CODE & CREATIVITY',
-    blurb:
-      'Translating real-world requirements into clean user experiences, dependable APIs, and scalable full-stack products.',
+    label: 'HOW I THINK',
+    heading: 'Understand. Build. Improve.',
+    description:
+      'I turn problems into practical solutions through thoughtful design, clean implementation, and continuous iteration.',
   },
 ];
 
-export const profilePillars = [
+export const playgroundPillars = [
   {
-    title: 'B.Tech CS (SPE)',
-    subtitle: 'KALASALINGAM UNIV · 2024–2028',
+    title: 'Full-Stack',
+    subtitle: 'REACT · NEXT.JS · TYPESCRIPT · BACKEND',
+    desc: 'Connecting frontend interfaces, APIs, and databases so everything works seamlessly together.',
   },
   {
-    title: 'WI Learning Intern',
-    subtitle: 'KALVIUM · AUG 2024–MAR 2026',
+    title: 'AI-Powered Apps',
+    subtitle: 'GEMINI · OCR · CONVERSATIONAL AI',
+    desc: 'Exploring how AI can make software more useful, understandable, and human-friendly.',
   },
   {
-    title: 'Top 5% Rank',
-    subtitle: 'CODING BLOCKS COMPETITIONS',
+    title: 'Product Engineering',
+    subtitle: 'QUESTION · BUILD · TEST · IMPROVE',
+    desc: 'Starting with the real problem, questioning the obvious solution, and iterating thoughtfully.',
   },
 ];
 
-export const focusAreas = [
+export const interests = [
+  'Full-Stack Software Engineering',
+  'Applied AI and Generative AI',
+  'Backend Development and API Design',
+  'Building useful web and mobile products',
+  'Data Structures and Algorithms',
+];
+
+export const buildApproach = [
+  'Understand the user problem and requirements.',
+  'Break the solution into smaller features.',
+  'Choose technologies that fit the problem.',
+  'Build, test, and improve the application.',
+  'Review feedback and iterate.',
+];
+
+export const aiSectionContent = {
+  eyebrow: '// 02. INTELLIGENT SOFTWARE DEVELOPMENT',
+  heading: 'AI-Powered Development.',
+  supportingHeading: 'Building smarter applications with AI.',
+  description:
+    'I integrate modern AI capabilities into software applications—from LLM-powered experiences and intelligent document processing to conversational interfaces and multimodal AI workflows. My focus is turning AI capabilities into practical features that solve real problems.',
+};
+
+export const appliedAiAreas = [
   {
+    number: '01',
     code: '// 01',
-    title: 'Frontend Engineering',
-    desc: 'Building responsive, accessible interfaces with structured visual hierarchy and smooth motion choreography.',
-    tools: ['React.js', 'JavaScript', 'HTML', 'CSS', 'Tailwind CSS'],
+    area: 'AI Integration & Assistants',
+    status: 'Hands-on experience',
+    description:
+      'Building intelligent application experiences using LLMs, generative AI, and conversational assistants. Integrating AI models into software to generate contextual responses, explanations, summaries, and useful interactions.',
+    technologies: [
+      'Gemini API',
+      'LLMs',
+      'Generative AI',
+      'Prompt Engineering',
+      'AI Assistants',
+    ],
   },
   {
+    number: '02',
     code: '// 02',
-    title: 'Backend Development',
-    desc: 'Designing clean REST APIs, authentication flows, server-side business logic, and dependable request pipelines.',
-    tools: ['Node.js', 'Express.js'],
+    area: 'Document & Multimodal AI',
+    status: 'Applied in projects',
+    description:
+      'Applying OCR, document processing, and image analysis to transform unstructured information into useful insights and AI-powered application experiences.',
+    technologies: [
+      'OCR',
+      'Document Intelligence',
+      'Text Extraction',
+      'Image Analysis',
+      'Vision Models',
+    ],
   },
   {
+    number: '03',
     code: '// 03',
-    title: 'Data & Persistence',
-    desc: 'Modeling, indexing, and managing document schemas for fast queries across full-stack applications.',
-    tools: ['MongoDB'],
+    area: 'AI Workflows & RAG',
+    status: 'Workflows · Exploring RAG',
+    isExploring: true,
+    description:
+      'Designing AI-powered workflows and exploring retrieval-based systems that combine application logic, embeddings, and relevant external context to support context-aware applications.',
+    technologies: [
+      'API Integration',
+      'Workflow Design',
+      'RAG',
+      'Embeddings',
+      'Vector Search',
+    ],
+  },
+];
+
+export const aiDevelopmentApproach = [
+  {
+    step: '01',
+    title: 'IDENTIFY',
+    description:
+      'Understand the problem and choose an appropriate AI capability.',
   },
   {
-    code: '// 04',
-    title: 'Problem Solving & Delivery',
-    desc: 'Breaking down complex requirements, testing APIs, managing source control, and shipping live deployments.',
-    tools: ['Python', 'C++', 'Git', 'Postman', 'Netlify', 'Render'],
+    step: '02',
+    title: 'INTEGRATE',
+    description: 'Connect models, APIs, prompts, and application logic.',
+  },
+  {
+    step: '03',
+    title: 'DEVELOP',
+    description: 'Build useful AI-powered application features.',
+  },
+  {
+    step: '04',
+    title: 'REFINE',
+    description: 'Test outputs, improve workflows, and refine user experience.',
   },
 ];
 
 export const skillCategories = [
   {
-    category: 'Programming',
+    category: 'Languages',
     code: '// LANG',
-    description: 'Core languages for web logic, scripting, and algorithmic problem solving.',
+    description: 'Core languages for full-stack software, scripting, and problem solving.',
     items: [
-      { name: 'JavaScript', icon: SiJavascript, url: 'https://developer.mozilla.org/en-US/docs/Web/JavaScript' },
       { name: 'Python', icon: SiPython, url: 'https://www.python.org/' },
+      { name: 'Java', icon: FaJava, url: 'https://www.java.com/' },
+      { name: 'JavaScript', icon: SiJavascript, url: 'https://developer.mozilla.org/en-US/docs/Web/JavaScript' },
+      { name: 'TypeScript', icon: SiTypescript, url: 'https://www.typescriptlang.org/' },
       { name: 'C++', icon: SiCplusplus, url: 'https://isocpp.org/' },
     ],
   },
   {
     category: 'Frontend',
     code: '// UI',
-    description: 'Component architecture, semantic markup, and responsive styling systems.',
+    description: 'Responsive web and cross-platform mobile interfaces.',
     items: [
       { name: 'React.js', icon: SiReact, url: 'https://react.dev/' },
+      { name: 'Next.js', icon: SiNextdotjs, url: 'https://nextjs.org/' },
+      { name: 'React Native', icon: SiReact, url: 'https://reactnative.dev/' },
+      { name: 'Tailwind CSS', icon: SiTailwindcss, url: 'https://tailwindcss.com/' },
       { name: 'HTML', icon: SiHtml5, url: 'https://developer.mozilla.org/en-US/docs/Web/HTML' },
       { name: 'CSS', icon: SiCss3, url: 'https://developer.mozilla.org/en-US/docs/Web/CSS' },
-      { name: 'Tailwind CSS', icon: SiTailwindcss, url: 'https://tailwindcss.com/' },
     ],
   },
   {
-    category: 'Backend',
-    code: '// SERVER',
-    description: 'Server-side runtime and minimalist REST API framework.',
+    category: 'Backend and Databases',
+    code: '// SERVER & DATA',
+    description: 'APIs, application logic, document modeling, and relational storage.',
     items: [
       { name: 'Node.js', icon: SiNodedotjs, url: 'https://nodejs.org/' },
       { name: 'Express.js', icon: SiExpress, url: 'https://expressjs.com/' },
-    ],
-  },
-  {
-    category: 'Database',
-    code: '// DATA',
-    description: 'Document-oriented persistence for scalable full-stack products.',
-    items: [
+      { name: 'FastAPI', icon: SiFastapi, url: 'https://fastapi.tiangolo.com/' },
       { name: 'MongoDB', icon: SiMongodb, url: 'https://www.mongodb.com/' },
+      { name: 'Mongoose', icon: SiMongoose, url: 'https://mongoosejs.com/' },
+      { name: 'MySQL', icon: SiMysql, url: 'https://www.mysql.com/' },
+      { name: 'Google Gemini', icon: SiGooglegemini, url: 'https://ai.google.dev/' },
     ],
   },
   {
     category: 'Tools',
-    code: '// OPS',
-    description: 'Version control, API validation, and cloud deployment platforms.',
+    code: '// OPS & WORKFLOW',
+    description: 'Version control, containers, API testing, media, and deployments.',
     items: [
       { name: 'Git', icon: SiGit, url: 'https://git-scm.com/' },
       { name: 'GitHub', icon: SiGithub, url: 'https://github.com/' },
+      { name: 'Docker', icon: SiDocker, url: 'https://www.docker.com/' },
       { name: 'Postman', icon: SiPostman, url: 'https://www.postman.com/' },
+      { name: 'Expo', icon: SiExpo, url: 'https://expo.dev/' },
+      { name: 'Firebase', icon: SiFirebase, url: 'https://firebase.google.com/' },
+      { name: 'Cloudinary', icon: SiCloudinary, url: 'https://cloudinary.com/' },
+      { name: 'Vercel', icon: SiVercel, url: 'https://vercel.com/' },
       { name: 'Netlify', icon: SiNetlify, url: 'https://www.netlify.com/' },
       { name: 'Render', icon: SiRender, url: 'https://render.com/' },
     ],
@@ -188,68 +299,69 @@ export const allVerifiedSkills = skillCategories.flatMap((group) =>
   group.items.map((item) => ({ ...item, category: group.category }))
 );
 
+export const learningFocus = [
+  'Python and FastAPI',
+  'Advanced JavaScript and TypeScript',
+  'React and Next.js',
+  'Applied AI and Generative AI',
+  'Retrieval-Augmented Generation (RAG)',
+  'Data Structures and Algorithms',
+  'Backend architecture and deployment',
+];
+
 export const projects = [
   {
     number: '01',
-    type: 'RIDE BOOKING PLATFORM',
-    name: 'GoRyde',
+    type: 'AI-POWERED HEALTHCARE PLATFORM',
+    name: 'MediCare AI',
     shortDesc:
-      'A full-stack MERN ride-booking platform connecting riders and drivers with seamless booking flows and real-time trip tracking.',
-    problemSolved:
-      'Streamlines fragmented local ride requests by uniting rider booking, driver assignment, and live trip status updates in a single end-to-end web workflow.',
+      'An application designed to make medical information easier for everyday users to understand.',
+    focusLabel: 'Architecture',
+    focusDetail:
+      'The web and mobile clients communicate with a FastAPI backend handling application logic, document processing, and Gemini integration. OCR extracts report text before sending relevant content for AI explanation.',
     features: [
-      'Authenticated rider & driver account flows',
-      'Real-time ride request & driver tracking',
-      'End-to-end ride status lifecycle management',
+      'Upload medical reports and extract text using OCR',
+      'Generate simplified report explanations with Google Gemini',
+      'AI-powered healthcare conversations',
+      'Skin image analysis',
+      'Multilingual assistance',
+      'Web and mobile application experiences',
     ],
-    stack: ['React.js', 'Node.js', 'Express.js', 'MongoDB', 'Tailwind CSS'],
-    image: GoRyde,
-    githubUrl: 'https://github.com/bhavendra-kumar/GoRyde-Capstone',
-    liveUrl: 'https://goryde.netlify.app/',
+    stack: ['Next.js', 'React', 'TypeScript', 'React Native', 'FastAPI', 'Python', 'Google Gemini'],
+    image: MedicareAiLogo,
+    githubUrl: 'https://github.com/bhavendra-kumar/MediCare-AI',
+    liveUrl: 'https://medicare-ai-bice.vercel.app/',
   },
   {
     number: '02',
-    type: 'E-COMMERCE WEB APPLICATION',
-    name: 'B Shop',
+    type: 'RECURRING MOBILITY PLATFORM',
+    name: 'Bhavo',
     shortDesc:
-      'An online e-commerce storefront designed for effortless product discovery, persistent cart management, and streamlined order checkout.',
-    problemSolved:
-      'Removes checkout friction in small online catalogs by offering fast product filtering, clean cart state updates, and straightforward order placement.',
+      'A ride-booking platform focused on making daily commutes easier for students and working professionals.',
+    focusLabel: 'Engineering Focus',
+    focusDetail:
+      'Separating recurring commute schedules from individual ride occurrences helps manage scheduled rides cleanly and prevent duplicate ride creation.',
     features: [
-      'Responsive product browsing & detail views',
-      'Interactive shopping cart state & quantity controls',
-      'Order placement backed by RESTful backend APIs',
+      'One-time ride bookings',
+      'Daily and weekly recurring commute schedules',
+      'Scheduled ride management',
+      'Pet-friendly ride preferences',
+      'Rider, driver, and admin experiences',
+      'Ride tracking and centralized ride management',
     ],
-    stack: ['React.js', 'Node.js', 'Express.js', 'MongoDB', 'CSS'],
-    image: BShop,
-    githubUrl: 'https://github.com/bhavendra-kumar/B-Shop',
-    liveUrl: 'https://b-shopy.netlify.app/',
+    stack: ['Next.js', 'TypeScript', 'MongoDB', 'Mongoose'],
+    image: BhavoLogo,
+    githubUrl: 'https://github.com/bhavendra-kumar/Bhavo',
+    liveUrl: 'https://bhavo-smartbooking.vercel.app/',
   },
   {
     number: '03',
-    type: 'AI MEDICAL ASSISTANT',
-    name: 'MediSense AI',
-    shortDesc:
-      'An AI-powered medical assistant that simplifies medical reports, analyzes skin-condition inputs, and delivers personalized multilingual health insights.',
-    problemSolved:
-      'Bridges comprehension gaps in technical medical reports for everyday patients through plain-language summaries and multilingual voice/text interaction.',
-    features: [
-      'Modular AI pipelines for report OCR & health insights',
-      'Multilingual voice & text accessibility support',
-      'Secure JWT authentication & REST backend services',
-    ],
-    stack: ['React.js', 'Tailwind CSS', 'Node.js', 'Express.js', 'MongoDB'],
-    image: MediSense,
-    githubUrl: 'https://github.com/bhavendra-kumar/MediSense',
-    liveUrl: 'https://medisense-ai-app.netlify.app/login',
-  },
-  {
-    number: '04',
     type: 'VIDEO STREAMING PLATFORM',
-    name: 'YouTube MyApp',
+    name: 'MyTube',
     shortDesc:
       'A full-stack video streaming application enabling creators and viewers to upload, browse, stream, and interact with video content.',
-    problemSolved:
+    focusLabel: 'Problem Solved',
+    focusDetail:
       'Delivers smooth video discovery and cloud-backed playback inside a clean, responsive streaming interface with modular backend APIs.',
     features: [
       'Video upload, discovery feed & playback interface',
@@ -262,12 +374,32 @@ export const projects = [
     liveUrl: 'https://youtube-myapp.vercel.app/',
   },
   {
+    number: '04',
+    type: 'E-COMMERCE WEB APPLICATION',
+    name: 'B Shop',
+    shortDesc:
+      'An online e-commerce storefront designed for effortless product discovery, persistent cart management, and streamlined order checkout.',
+    focusLabel: 'Problem Solved',
+    focusDetail:
+      'Removes checkout friction in small online catalogs by offering fast product filtering, clean cart state updates, and straightforward order placement.',
+    features: [
+      'Responsive product browsing & detail views',
+      'Interactive shopping cart state & quantity controls',
+      'Order placement backed by RESTful backend APIs',
+    ],
+    stack: ['React.js', 'Node.js', 'Express.js', 'MongoDB', 'CSS'],
+    image: BShop,
+    githubUrl: 'https://github.com/bhavendra-kumar/B-Shop',
+    liveUrl: 'https://b-shopy.netlify.app/',
+  },
+  {
     number: '05',
     type: 'PRODUCTIVITY WEB APP',
     name: 'TickTask',
     shortDesc:
       'A smart task-management application helping users stay focused with live countdown timers and persistent desktop reminder alerts.',
-    problemSolved:
+    focusLabel: 'Problem Solved',
+    focusDetail:
       'Prevents missed deadlines during deep work sessions by pairing structured task lists with active timers and browser desktop reminders.',
     features: [
       'Real-time task countdown timer tracking',
@@ -285,7 +417,8 @@ export const projects = [
     name: 'Rock Paper Scissors',
     shortDesc:
       'A responsive browser game where players challenge the computer with instant round state resolution and live score tracking.',
-    problemSolved:
+    focusLabel: 'Problem Solved',
+    focusDetail:
       'Provides fast, distraction-free interactive gameplay using pure client-side state logic and reactive visual transitions.',
     features: [
       'Instant round evaluation & computer move logic',
@@ -301,24 +434,56 @@ export const projects = [
 
 export const experienceItems = [
   {
-    period: 'AUG 2024 – MAR 2026',
-    category: 'WORK-INTEGRATED INTERNSHIP',
-    title: 'Work-Integrated Learning Intern',
-    org: 'Kalvium',
+    period: 'APRIL 2026 – JUNE 2026',
+    category: 'FULL-STACK INTERNSHIP',
+    title: 'Full-Stack Development Intern',
+    org: '2Square Studio',
     points: [
-      'Designed, developed, and deployed 3+ full-stack web applications in production-like environments across frontend UIs and REST APIs.',
-      'Improved application efficiency by 20% through algorithm optimization, refactoring critical paths, and building reusable components.',
-      'Founded and led the Kalvium Club, organizing peer workshops and technical speaker sessions.',
+      'Developed frontend features and interactive user interfaces using Next.js, React.js, HTML, CSS, and Tailwind CSS.',
+      'Contributed to server-side development using Node.js and Express.js, implementing backend functionality and application logic.',
+      'Worked with MongoDB to perform database operations and manage application data.',
+      'Integrated frontend applications with backend APIs and database workflows to support end-to-end functionality.',
+      'Participated in debugging, testing, and refining application features across the development stack.',
     ],
+    tagsLabel: 'Technologies',
+    tags: [
+      'Next.js',
+      'React.js',
+      'HTML',
+      'CSS',
+      'Tailwind CSS',
+      'Node.js',
+      'Express.js',
+      'MongoDB',
+    ],
+    certificate: {
+      title: 'Internship Certificate — Full Stack Developer',
+      issuer: '2Square Studio',
+      date: '1 April 2026 – 1 July 2026 (3 Months)',
+      img: TwoSquareCertImg,
+      pdf: TwoSquareCertPdf,
+    },
   },
   {
-    period: '2024 – 2026',
-    category: 'COMPETITIONS & LEADERSHIP',
-    title: 'Coding Blocks Top 5% & Web Developer Lead',
-    org: 'Campus Developer Community',
+    period: 'AUGUST 2026 – NOVEMBER 2026',
+    category: 'AI PRE-SALES INTERNSHIP',
+    title: 'AI Pre-Sales Intern',
+    org: 'AISwift',
     points: [
-      'Achieved Top 5% placement in Coding Blocks competitions, demonstrating strong data structures and problem-solving capability.',
-      'Served as Web Developer Lead, coordinating technical events, speaker sessions, and collaborative student engineering initiatives.',
+      'Researched potential clients, industry requirements, and customer needs to identify opportunities for AI solutions.',
+      'Explored AI automation use cases across document processing, invoice workflows, and compliance-related operations.',
+      'Investigated how AI-driven automation could streamline document-intensive business processes and reduce repetitive manual work.',
+      'Communicated AI solution capabilities, technical concepts, and business value propositions aligned with customer requirements.',
+      'Connected business challenges with relevant AI automation opportunities through structured use-case exploration.',
+    ],
+    tagsLabel: 'Focus Areas',
+    tags: [
+      'AI Automation',
+      'Business Research',
+      'Document Processing',
+      'Invoice Workflows',
+      'Compliance Use Cases',
+      'Technical Communication',
     ],
   },
 ];
@@ -327,12 +492,12 @@ export const educationItems = [
   {
     period: '2024 – 2028',
     category: 'UNDERGRADUATE DEGREE',
-    degree: 'B.Tech in Computer Science (Software Product Engineering)',
-    institution: 'Kalasalingam University · Kalvium UG Program',
+    degree: 'B.Tech — Computer Science',
+    institution: 'Kalasalingam University · Software Product Engineering program — Kalvium',
     location: 'Krishnankovil, India',
     highlights: [
-      'Core curriculum centered on computer science, data structures, algorithms, and full-stack software product engineering.',
-      'Applied work-integrated learning model combining university engineering foundations with real-world application delivery.',
+      'Software Product Engineering program — Kalvium (2024–2028).',
+      'Focused on full-stack software engineering, applied AI workflows, and algorithmic problem solving.',
     ],
   },
 ];

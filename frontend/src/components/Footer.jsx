@@ -18,34 +18,38 @@ const Footer = () => {
     if (prefersReduced) return undefined;
 
     const ctx = gsap.context(() => {
-      gsap.from('.footer-reveal', {
-        y: 20,
-        opacity: 0,
-        duration: 0.7,
-        stagger: 0.08,
-        ease: 'power3.out',
-        clearProps: 'transform,opacity',
-        scrollTrigger: {
-          trigger: footerRef.current,
-          start: 'top 85%',
-          once: true,
-        },
-      });
+      gsap.fromTo(
+        '.footer-reveal',
+        { y: 16, opacity: 0 },
+        {
+          y: 0,
+          opacity: 1,
+          duration: 0.42,
+          stagger: 0.05,
+          ease: 'power3.out',
+          clearProps: 'transform,opacity',
+          scrollTrigger: {
+            trigger: footerRef.current,
+            start: 'top 92%',
+            once: true,
+          },
+        }
+      );
 
       if (watermarkRef.current) {
         gsap.fromTo(
           watermarkRef.current,
-          { yPercent: 24, opacity: 0.15 },
+          { y: 24, opacity: 0 },
           {
-            yPercent: 0,
+            y: 0,
             opacity: 1,
+            duration: 0.55,
             ease: 'power3.out',
             clearProps: 'transform,opacity',
             scrollTrigger: {
               trigger: footerRef.current,
-              start: 'top 88%',
-              end: 'top 55%',
-              scrub: 0.6,
+              start: 'top 95%',
+              once: true,
             },
           }
         );
@@ -66,7 +70,7 @@ const Footer = () => {
   return (
     <footer
       ref={footerRef}
-      className="bg-[#050505] border-t border-white/[0.08] pt-16 pb-10 px-5 sm:px-8 lg:px-12 overflow-hidden"
+      className="bg-[#050505] border-t border-white/[0.08] pt-12 sm:pt-14 pb-8 sm:pb-10 px-5 sm:px-8 lg:px-12 overflow-hidden"
     >
       <div className="max-w-7xl mx-auto">
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-8 pb-12 text-xs">
@@ -110,10 +114,10 @@ const Footer = () => {
         </div>
 
         {/* Oversized Brand Watermark Reveal + Magnetic Back to Top */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 py-8 border-y border-white/[0.08] overflow-hidden">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 py-8 border-y border-white/[0.08]">
           <h2
             ref={watermarkRef}
-            className="font-display font-extrabold text-[13vw] sm:text-[11vw] lg:text-[9.5rem] leading-[0.82] tracking-tighter text-white select-none will-change-transform"
+            className="font-display font-extrabold text-[clamp(1.75rem,9.2vw,4.5rem)] md:text-[clamp(3.25rem,7.2vw,6.75rem)] leading-[0.95] tracking-tighter text-white select-none will-change-transform whitespace-nowrap"
           >
             {profile.watermark}
           </h2>
@@ -135,7 +139,7 @@ const Footer = () => {
         <div className="footer-reveal pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-500">
           <span className="font-mono text-zinc-400">{profile.brand}</span>
           <p className="text-center">
-            &copy; {new Date().getFullYear()} {profile.fullName} &bull; Built with React, GSAP &amp; Three.js
+            &copy; {new Date().getFullYear()} {profile.legalName} &bull; {profile.closingTagline}
           </p>
           <a
             href={`mailto:${profile.email}`}
