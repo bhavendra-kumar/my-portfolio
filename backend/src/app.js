@@ -5,18 +5,21 @@ import { validateContactPayload } from './validation.js';
 import { createEnvMailer, ContactConfigError } from './contactService.js';
 
 export const parseAllowedOrigins = (rawOrigins) => {
+  const defaultOrigins = [
+    'https://bhavendra-kumar-portfolio.netlify.app',
+    'http://localhost:5175',
+    'http://127.0.0.1:5175',
+    'http://localhost:5173',
+    'http://127.0.0.1:5173',
+  ];
+
   if (!rawOrigins || typeof rawOrigins !== 'string') {
-    return [
-      'http://localhost:5175',
-      'http://127.0.0.1:5175',
-      'http://localhost:5173',
-      'http://127.0.0.1:5173',
-    ];
+    return defaultOrigins;
   }
 
   return rawOrigins
     .split(',')
-    .map((origin) => origin.trim())
+    .map((origin) => origin.trim().replace(/\/+$/, ''))
     .filter(Boolean);
 };
 
@@ -24,7 +27,7 @@ export const createContactApp = ({
   mailer,
   allowedOrigins = parseAllowedOrigins(process.env.ALLOWED_ORIGINS),
   rateLimitOptions = {},
-  trustProxy = process.env.TRUST_PROXY === 'true',
+  trustProxy = process.env.TRUST_PROXY === 'true' || Boolean(process.env.RENDER),
 } = {}) => {
   const app = express();
   app.disable('x-powered-by');
@@ -56,6 +59,10 @@ export const createContactApp = ({
     methods: ['POST', 'OPTIONS'],
     allowedHeaders: ['Content-Type', 'Accept'],
     maxAge: 600,
+  });
+
+  app.get('/', (req, res) => {
+    res.status(200).json({ ok: true, service: 'portfolio-contact-api' });
   });
 
   app.get('/api/health', (req, res) => {
